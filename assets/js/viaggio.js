@@ -10,10 +10,23 @@ try {
  if(['Balanced','Lightweight','Cinematic'].includes(localStorage.journeyQuality))
   quality.value=localStorage.journeyQuality;
 } catch {}
+const images=['lago','model-1','1','0','model-0','1','2','2','4','3','5'];
+const entries=[...menu.querySelectorAll('.chapters a')];
+const format=i=>String(i).padStart(2,'0');
+function preview(i){
+ const picture=$('.previewPhoto');
+ picture.style.backgroundImage='url("assets/images/viaggio/'+images[i]+'.webp")';
+ picture.classList.toggle('solid',images[i].startsWith('model'));
+ $('.preview small').textContent=i?'Atto '+format(i)+'  /  '+scenes[i].dataset.act:'The Intelligence Journey';
+ $('.preview strong').textContent=i?scenes[i].querySelector('h2').textContent:'Dentro un LLM';
+}
+entries.forEach((link,i)=>{
+ link.onmouseenter=link.onfocus=()=>preview(i);
+});
 const bars=scenes.map((scene,i)=>{
  const link=document.createElement('a');
  link.href='#'+scene.id;
- link.title=scene.dataset.act;
+ link.dataset.title=format(i)+' · '+scene.dataset.act;
  link.setAttribute('aria-label',scene.dataset.act);
  $('#scale').append(link);
  return link;
@@ -32,7 +45,9 @@ function mark(i){
  current=i;
  scenes[i].classList.add('current');
  body.classList.toggle('home',!i&&!document.hidden);
- $('#status').textContent=String(i).padStart(2,'0')+' / '+scenes[i].dataset.act;
+ $('#status span').textContent=format(i)+' / 10';
+ $('#status b').textContent=scenes[i].dataset.act;
+ entries.forEach((a,j)=>j===i?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
  $('#prev').disabled=!i;
  $('#next').disabled=i===scenes.length-1;
  bars.forEach((bar,j)=>{
@@ -66,7 +81,20 @@ document.addEventListener('click',event=>{
  }else go(i);
  if(i>=0){scenes[i].tabIndex=-1;scenes[i].focus({preventScroll:true})}
 });
-$('#menu').onclick=()=>menu.showModal();
+$('#menu').onclick=$('#status').onclick=()=>{
+ menu.showModal();
+ preview(current);
+ entries[current].scrollIntoView({block:'nearest'});
+};
+menu.onclick=e=>{if(e.target===menu)menu.close()};
+let unfolded=false,expansion=0;
+const toggle=$('#unfold');
+toggle.onclick=()=>{
+ unfolded=!unfolded;
+ toggle.setAttribute('aria-pressed',unfolded);
+ toggle.querySelector('b').textContent=unfolded?'Ricomponi':'Scomponi';
+ requestFrame();
+};
 $('#next').onclick=()=>go(current+1);
 $('#prev').onclick=()=>go(current-1);
 function changeMode(next){
@@ -107,7 +135,7 @@ function applyMotion(){
  requestFrame();
  const still=body.classList.contains('still');
  $('#pause').disabled=mode==='read';
- $('#pause').textContent=still?'▷':'II';
+ $('#pause').classList.toggle('paused',still);
  $('#pause').setAttribute('aria-label',still?'Riprendi animazioni':'Pausa animazioni');
 }
 $('#pause').onclick=()=>{
@@ -126,7 +154,7 @@ const figure=$('figure'), canvas=$('canvas');
 let model;
 try { model=buildModel(canvas) } catch { model=null }
 body.classList.toggle('no-model',!model);
-if(!model)paused=true;
+if(!model){paused=true;toggle.remove()}
 const lake=$('.lake'),mist=$('.mist'),intro=$('#origine article'),dock=$('.dock');
 const passages=[...document.querySelectorAll('.sequence')];
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -151,11 +179,15 @@ function opening(bounds,still,time){
  const small=width<=900&&!(width>height&&height<=540);
  const scroll=solo||still?(current>=1?1:0):clamp(1-end.top/first.height);
  const spread=still?scroll:ease(clamp((scroll-.12)/.84));
+ expansion=still?Number(unfolded):mix(expansion,Number(unfolded),.12);
+ const opened=mix(.11,.94,expansion)*(1-spread)+spread;
  const focus=still?scroll:ease(clamp((scroll-.34)/.6));
  const exit=solo||still?0:clamp((height-end.bottom-2)/height);
- const fade=still?1:1-ease(clamp((scroll-.1)*(small?3.5:2.1)));
+ const fade=still?(current?0:1):1-ease(clamp((scroll-.1)*(small?3.5:2.1)));
  const t=still?0:time;
  const p=still?0:pointer;
+ toggle.style.opacity=fade;
+ toggle.inert=fade<.3||!model;
  intro.style.opacity=fade;
  intro.style.pointerEvents=fade<.15?'none':'';
  intro.style.transform=still?'':'translateY('+(-scroll*height*.22)+'px)';
@@ -163,25 +195,35 @@ function opening(bounds,still,time){
  mist.style.opacity=focus;
  if(!model)return;
  const target=dock.getBoundingClientRect();
- const heroSize=small?Math.min(width*1.04,height*.54):Math.min(width*.47,height*.83);
- const dockSize=Math.min(target.width*1.07,target.height);
+ const heroSize=(small?Math.min(width*1.06,height*(height<720?.39:.46)):Math.min(width*.5,height*.88))*(1-expansion*.18);
+ const centerHeight=small?(height<720?.247:.258):.47;
+ const dockSize=Math.min(target.width*1.18,target.height);
+ const compact=width<=900;
+ const centerX=target.left+target.width*(compact ? .29 : .38);
  const progress=solo&&current===0?0:spread;
  const size=mix(heroSize,dockSize,progress)*(1+exit*1.35);
- const x=mix(width*(small?.51:.723),target.left+target.width/2,progress);
- const y0=height*(small?.287:.457)+Math.sin(t)*heroSize*.012;
+ const x=mix(width*(small?.5:.716),centerX,progress);
+ const y0=height*centerHeight+Math.sin(t)*heroSize*.009;
  const y=mix(y0,Math.min(height*(small?.39:.5),target.top+target.height/2),progress);
  // Follow the physical slot on tall pages and in a single slide.
  const lock=solo||still?progress:ease(clamp((scroll-(small?.62:.84))/(small?.23:.16)));
  const shift=target.top+target.height/2;
  const cy=still&&!current?y0+first.top:mix(y,shift,lock);
  figure.style.width=figure.style.height=size+'px';
+ // Keep the text attached to its leader even on wide, shallow displays.
+ const stageWidth=compact?Math.min(target.width*.43,180):target.width*.31;
+ const labelStart=Math.min(target.width-stageWidth,centerX-target.left+dockSize*.47);
+ dock.style.setProperty('--stage-left',labelStart+'px');
+ dock.style.setProperty('--stage-width',stageWidth+'px');
+ dock.style.setProperty('--step',dockSize*.119+'px');
+ const guide=dockSize?(target.left+labelStart-centerX)/dockSize*1000:0;
  figure.style.transform='translate3d('+(x-size/2)+'px,'+(cy-size/2)+'px,0)';
  figure.style.opacity=1-ease(clamp((exit-.18)*3.2));
  figure.classList.toggle('pick',progress>.96&&exit<.12);
  const ratio=Math.min(quality.value==='Cinematic'?2.2:quality.value==='Lightweight'?1:1.4,(quality.value==='Cinematic'?1500:920)/size);
- model.draw({size,ratio,turn:.64+Math.sin(t*.51)*.12+p*.14+.25*spread+exit*.32,
-  elevation:.34+.05*Math.sin(t*.7)-.16*spread,roll:-.205*(1-spread)+.035*Math.sin(t*.52),
-  spread:spread*(1-ease(clamp(exit*2.9))),active:spread>.88?Number(scenes[1].dataset.phase):-1,
+ model.draw({size,ratio,still,turn:.64+Math.sin(t*.51)*.12+p*.16+.25*spread+exit*.32,
+  elevation:.34+.05*Math.sin(t*.7)-.16*opened,roll:-.24*(1-spread)*(1-expansion*.9)+.028*Math.sin(t*.52),guide,
+  spread:opened*(1-ease(clamp(exit*2.9))),active:spread>.88?Number(scenes[1].dataset.phase):-1,
   labels:clamp((progress-.8)*5)*(1-exit),time:t});
 }
 function track(now=performance.now()){
@@ -224,22 +266,24 @@ function track(now=performance.now()){
  lastTime=now;
  opening(bounds,still,elapsed);
 
- if(!still&&current<2&&!figure.hidden&&!menu.open)requestFrame();
+ if(!still&&current<2&&!figure.hidden&&!menu.open&&canvas.getBoundingClientRect().bottom>0)requestFrame();
 }
 canvas.onpointermove=e=>canvas.style.cursor=model?.hit(e)!==undefined?'pointer':'default';
 canvas.onclick=e=>{
  const i=model?.hit(e);
  if(i===undefined)return;
- scenes[1].querySelectorAll('.lab button')[i]?.click();
- if(innerWidth<=900){
-  const out=scenes[1].querySelector('output');
-  if(out.getBoundingClientRect().bottom>innerHeight-65)
-   out.scrollIntoView({block:'end',behavior:body.classList.contains('still')?'instant':'smooth'});
- }
+ scenes[1].querySelectorAll('.stages button')[i]?.click();
+
 };
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pointer=e.clientX/innerWidth-.5},{passive:true});
 menu.addEventListener('close',requestFrame);
 scenes[1].addEventListener('layerchange',requestFrame);
+$('.stages').addEventListener('click',()=>{
+ if(innerWidth>900)return;
+ const out=scenes[1].querySelector('output');
+ const delta=out.getBoundingClientRect().bottom+78-innerHeight;
+ if(delta>0)window.scrollBy({top:delta,behavior:body.classList.contains('still')?'instant':'smooth'});
+});
 addEventListener('scroll',requestFrame,{passive:true});
 addEventListener('resize',requestFrame);
 if(window.ResizeObserver)new ResizeObserver(requestFrame).observe($('main'));

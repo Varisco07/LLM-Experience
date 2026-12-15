@@ -2,7 +2,7 @@
 
 ## Dentro un LLM · The Intelligence Journey
 
-Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L’indice porta ai dieci atti, all’[atlante originale](atlante.html#esplora) e alle slide. Ogni approfondimento conduce ai capitoli pertinenti. **Lettura** espande esempi, spiegazioni e riferimenti. Senza JavaScript apri manualmente «Approfondisci».
+Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L’indice include le anteprime delle scene su desktop e porta ai dieci atti, all’[atlante originale](atlante.html#esplora) e alle slide. Ogni approfondimento conduce ai capitoli pertinenti. **Lettura** espande esempi, spiegazioni e riferimenti. Senza JavaScript apri manualmente «Approfondisci».
 
 **Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento. Per PC lenti seleziona Indice → Grafica → Lightweight.
 
@@ -10,7 +10,7 @@ Per due schermi apri Indice → Apri regia, sposta la finestra sul monitor del r
 
 ## Come esplorare il modello
 
-All’inizio scorri dal lago verso il modello oppure premi **Inizia il viaggio**. Seleziona un piano del solido o uno dei sette pulsanti. Ogni fase mostra cosa accade alla frase. Su telefono il testo segue il disegno. I due passaggi panoramici si attraversano scorrendo oppure si saltano con le frecce. Usa **Approfondisci** per raggiungere la versione completa del capitolo. Il collegamento **Torna al viaggio** riporta alla scena associata nella mappa.
+In copertina usa **Scomponi** e **Ricomponi** per osservare la struttura. Scorri dal lago verso il modello oppure premi **Inizia il viaggio**. Seleziona un piano, il suo nome o le frecce accanto alla fase. Ogni fase mostra cosa accade alla frase. Su telefono il testo segue il disegno. I due passaggi panoramici si attraversano scorrendo oppure si saltano con le frecce. Usa **Approfondisci** per raggiungere la versione completa del capitolo. Il collegamento **Torna al viaggio** riporta alla scena associata nella mappa.
 
 Il profilo Balanced limita la risoluzione del disegno. Cinematic aumenta il dettaglio. Lightweight mostra stati fermi. La preferenza di movimento ridotto del dispositivo viene rispettata. Le simulazioni lavorano nel browser su esempi didattici. Le frasi digitate restano nella pagina. Non serve un account o un servizio di intelligenza artificiale.
 

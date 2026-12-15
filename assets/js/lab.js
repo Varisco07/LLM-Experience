@@ -1,6 +1,8 @@
 function setupLab(section){
  const box=section.querySelector('.lab');
  const output=document.createElement('output');
+ output.addEventListener('animationend',()=>output.classList.remove('changed'));
+ new MutationObserver(()=>output.classList.add('changed')).observe(output,{childList:true});
  const controls=document.createElement('div');
  controls.style.display='contents';
  box.replaceChildren(controls,output);
@@ -22,7 +24,11 @@ function setupLab(section){
  }
  switch(section.id){
  case 'esplora':
- choices(['01 Input','02 Token','03 Embedding','04 Modello','05 Attention','06 Previsione','07 Risposta'],i=>{section.dataset.phase=i;section.dispatchEvent(new Event("layerchange"));return [
+ {
+  const stages=section.querySelector('.stages');
+  const [back,next]=section.querySelectorAll('.phases button');
+  const names=['Input','Token','Embedding','Modello','Attention','Previsione','Risposta'];
+  const explanations=[
  '«Il cielo è» entra come testo insieme alle istruzioni disponibili.',
  'Il tokenizer converte i frammenti in identificatori numerici.',
  'Ogni identificatore richiama un vettore. Il modello incorpora anche informazioni sulla posizione.',
@@ -30,7 +36,40 @@ function setupLab(section){
  'Alla posizione di «è» una testa potrebbe dare peso a «cielo» per aggiornare la rappresentazione.',
  'Dai punteggi si ottengono probabilità. «Blu» è una possibile continuazione.',
  'Con «Il cielo è blu» il modello ripete il calcolo per generare il token successivo.'
- ][i]}); break;
+  ];
+  function select(index){
+   section.dataset.phase=index;
+   [...stages.children].forEach((el,j)=>el.setAttribute('aria-pressed',j===index));
+   section.querySelector('h3').innerHTML='<span>0'+(index+1)+'</span>'+names[index];
+   output.textContent=explanations[index];
+   const sample=section.querySelector('.sample');
+   const examples=[
+    ['Il cielo è'],['Il','·cielo','·è'],['Il  →  [0,2   −0,4   0,7   …]'],
+    ['vettori','blocco 1','…','blocco N'],['cielo','←','è'],
+    ['blu  52%','sereno  31%','altro  17%'],['Il cielo è','blu']
+   ];
+   sample.replaceChildren();
+   for(const token of examples[index]){
+    const piece=document.createElement('span');
+    piece.textContent=token;
+    sample.append(piece);
+   }
+   sample.dataset.step=index;
+   back.disabled=index===0;
+   next.disabled=index===6;
+   section.dispatchEvent(new Event('layerchange'));
+  }
+  stages.replaceChildren();
+  names.forEach((name,index)=>{
+   const el=button(name,()=>select(index));
+   el.innerHTML='<span>0'+(index+1)+'</span>'+name;
+   stages.append(el);
+  });
+  back.onclick=()=>select(Number(section.dataset.phase)-1);
+  next.onclick=()=>select(Number(section.dataset.phase)+1);
+  select(0);
+  break;
+ }
  // LABS
  case 'token': {
   const input=document.createElement('input');
@@ -48,7 +87,9 @@ function setupLab(section){
     const piece=document.createElement('button');
     piece.textContent=token.replace(/ /g,'·');
     piece.style.background=['#ccdcff','#bfeee2','#ffdeb9'][i%3];
-    piece.onclick=()=>{input.focus();input.setSelectionRange(start,start+token.length)};
+    piece.onclick=()=>{
+     for(const fragment of fragments.children)fragment.classList.toggle('picked',fragment===piece);
+     input.focus();input.setSelectionRange(start,start+token.length)};
     fragments.append(piece);
    });
    output.textContent=tokens.length?tokens.length+' token simulati · Gli spazi contano. Un tokenizer reale può dare confini diversi.':'Inserisci una frase.';
@@ -64,7 +105,7 @@ function setupLab(section){
  case 'attenzione': {
   const map=section.id==='vettori';
   const labels=map?['gatto','cane','tigre','bus','treno','tram']:['Ada','legge','perché','lei','ama','i','libri'];
-  const positions=map?[[65,48],[115,90],[40,124],[249,106],[218,60],[281,40]]:labels.map((_,i)=>[22+i*46,132]);
+  const positions=map?[[65,48],[115,90],[40,124],[249,106],[218,60],[281,40]]:labels.map((_,i)=>[22+i*46,116]);
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('aria-hidden','true');
   controls.append(svg);
@@ -72,7 +113,9 @@ function setupLab(section){
   function paint(i){
    selected=i;
    const [x,y]=positions[i];
-   svg.setAttribute('viewBox',[(1-1/zoom)*x,(1-1/zoom)*y,320/zoom,160/zoom].join(' '));
+   const vx=zoom===1?0:Math.min(160,Math.max(0,x-80));
+   const vy=zoom===1?0:Math.min(80,Math.max(0,y-40));
+   svg.setAttribute('viewBox',[vx,vy,320/zoom,160/zoom].join(' '));
    const weights=[[1],[.8,.2],[.2,.6,.2],[.75,.1,.05,.1],[.25,.1,.05,.5,.1],[.05,.05,.05,.1,.65,.1],[.1,.3,.05,.05,.3,.15,.05]];
    const neighbors=[];
    svg.replaceChildren();
@@ -88,10 +131,16 @@ function setupLab(section){
     const weight=map? (Math.hypot(x-a,y-b)<100?.6:0):weights[i][j];
     if(!weight)return;
     neighbors.push(labels[j]);
-    shape('path',{d:map?'M'+x+' '+y+' L'+a+' '+b:'M'+x+' '+y+' Q'+(a+x)/2+' '+(105-34*(i-j))+' '+a+' '+b,fill:'none',stroke:'currentColor',opacity:.25+weight,'stroke-width':1+weight*5});
+    shape('path',{d:map?'M'+x+' '+y+' L'+a+' '+b:'M'+x+' '+y+' Q'+(a+x)/2+' '+(105-34*(i-j))+' '+a+' '+b,fill:'none',stroke:'var(--blue)',opacity:.23+weight,'stroke-width':.65+weight*4});
    });
    positions.forEach(([a,b],j)=>{
     const color=i===j?'var(--blue)':'currentColor';
+    if(i===j){
+     shape('circle',{cx:a,cy:b,r:12,stroke:color,fill:color,'fill-opacity':.14,'stroke-width':.5});
+    }
+    if(!map && weights[i][j]){
+     shape('text',{x:a,y:b+32,fill:color,'text-anchor':'middle','font-size':9},Math.round(weights[i][j]*100)+'%').onclick=()=>buttons[j].click();
+    }
     shape('circle',{cx:a,cy:b,r:i===j?7:4,fill:color}).onclick=()=>buttons[j].click();
     shape('text',{x:a,y:b+19,fill:color,'text-anchor':'middle','font-size':12},labels[j]).onclick=()=>buttons[j].click();
    });
@@ -108,7 +157,14 @@ function setupLab(section){
   let buttons=[];
   choices(labels,paint,map?0:3);
   buttons=[...controls.querySelectorAll('button')];
-  if(map)button('Zoom ×2 / ×1',()=>{zoom=3-zoom;paint(selected)});
+  if(map){
+   const zoomButton=button('Ingrandisci ×2',()=>{
+    zoom=3-zoom;
+    zoomButton.textContent=zoom===2?'Riduci ×1':'Ingrandisci ×2';
+    paint(selected);
+   });
+   zoomButton.className='zoom';
+  }
   break;
  }
  case 'previsione': {
@@ -132,6 +188,10 @@ function setupLab(section){
      phrase+=(step<3?' ':'')+word;step++;update();
      (controls.firstChild||section.querySelector('.reset')).focus();
     });
+    choice.replaceChildren(document.createTextNode(word));
+    const number=document.createElement('span');
+    number.textContent=percent.replace('.',',');
+    choice.append(number);
     choice.className='bar';choice.style.setProperty('--amount',percent);
    });
   }
@@ -140,7 +200,7 @@ function setupLab(section){
  case 'contesto': {
   const queue=['Destinazione Roma','Partenza lunedì'];
   const slots=document.createElement('ol');
-  slots.className='memory';slots.setAttribute('aria-hidden','true');
+  slots.className='memory';
   controls.append(slots);
   const messages=['Due persone','In treno','Rientro venerdì','Visita al museo','Pranzo al parco','Arrivo alle 10'];
   let n=0;
@@ -155,7 +215,8 @@ function setupLab(section){
     slot.textContent=queue[i]||'—';
     slots.append(slot);
    }
-   output.textContent=queue.length+'/4 · '+queue.join(' → ')+(lost?' · Fuori contesto: '+lost:'');
+   output.textContent=queue.length+'/4 posti occupati. '+(lost?'Fuori contesto: '+lost+'.':queue.length===4?'Il prossimo messaggio sostituirà il più vecchio.':'Aggiungi un messaggio per riempire la finestra.');
+
   }
   button('+ Messaggio',()=>{queue.push(messages[n++%messages.length]);refresh()});refresh();break;
  }
@@ -168,10 +229,22 @@ function setupLab(section){
   controls.append(graph);
   const meter=document.createElement('progress');meter.max=4;meter.setAttribute('aria-label','Errore di addestramento');
   controls.append(meter);
+  const measures=document.createElement('dl');
+  measures.className='metrics';measures.setAttribute('aria-live','polite');
+  controls.append(measures);
   function evaluateWeight(){
    meter.value=(w-2)**2;
    graph.querySelector('circle').style.transform='translate('+(w*79)+'px,'+(108-27*meter.value)+'px)';
-   output.textContent='Peso e previsione per x = 1: '+w.toFixed(3)+' su 2. Errore quadratico: '+meter.value.toFixed(5)+'. Prova su x = 3: '+(3*w).toFixed(3)+' su 6.';
+   measures.replaceChildren();
+   for(const [name,value] of [['Peso',w],['Errore',meter.value],['Prova · x = 3',3*w]]){
+    const group=document.createElement('div'), label=document.createElement('dt'), result=document.createElement('dd');
+    label.textContent=name;
+    result.textContent=value.toLocaleString('it-IT',{maximumFractionDigits:5});
+    if(value>0&&value<.00001)result.textContent='< 0,00001';
+    group.append(label,result);
+    measures.append(group);
+   }
+   output.textContent='Per x = 1 il peso è anche la previsione. Obiettivo 2. Sul dato di prova il risultato atteso è 6.';
   }
   button('Aggiorna il peso',()=>{w-=.5*(w-2);evaluateWeight()});evaluateWeight();break;
  }
@@ -204,5 +277,5 @@ function setupLab(section){
  'La classe usa il modello per confrontare ipotesi e sostiene una prova autonoma. Il docente misura anche errori, costi e consumo di risorse.'
  ][i]);break;
  }
- section.querySelector('.reset').onclick=()=>{setupLab(section);section.querySelector('.lab button')?.focus()};
+ section.querySelector('.reset').onclick=()=>{setupLab(section);section.querySelector('.stages button,.lab button')?.focus({preventScroll:true})};
 }
