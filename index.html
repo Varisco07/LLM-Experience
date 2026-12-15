@@ -5,7 +5,7 @@
 <meta property="og:title" content="Dentro un LLM"><meta property="og:type" content="website"><meta property="og:description" content="Un viaggio interattivo tra linguaggio, scelte e responsabilità.">
 <link rel="icon" href="assets/images/strati.svg"><link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/viaggio.css?v=percorso1">
 <link rel="preload" as="image" href="assets/images/viaggio/lago.webp">
-<script defer src="assets/js/ambiente.js?v=italiano1"></script><script defer src="assets/js/modello.js?v=italiano1"></script><script defer src="assets/js/lab.js?v=italiano1"></script><script defer src="assets/js/viaggio.js?v=italiano1"></script>
+<script defer src="assets/js/ambiente.js?v=italiano1"></script><script defer src="assets/js/modello.js?v=italiano1"></script><script defer src="assets/js/lab.js?v=etichette1"></script><script defer src="assets/js/viaggio.js?v=italiano1"></script>
 <body><a class="skip" href="#esplora">Vai al primo atto</a>
 <header>
 <a class="brand" href="#origine" aria-label="Home"><img width="38" height="38" src="assets/images/strati.svg" alt="">LLM<span>Experience</span></a>
@@ -64,9 +64,9 @@
 </section>
 <section id="previsione" data-scene="stelle" data-act="Generazione">
  <article><small>ATTO 05　 /　 Comprendere l’IA</small><h2>E dopo, <em>quale parola?</em></h2>
- <p>La temperatura regola quanto il modello privilegia le continuazioni più probabili. Abbassala dopo «Il cielo è» e osserva quanto aumenta il vantaggio di «blu» su «grigio».</p>
+ <p>La variabilità della risposta dipende da un parametro chiamato temperatura. Abbassa il valore dopo «Il cielo è» e osserva quanto aumenta il vantaggio di «blu» su «grigio».</p>
  <div class="brief"><p>Applichiamo softmax ai punteggi sintetici divisi per la temperatura. Con valori più alti il divario si riduce. Scegliendo una parola aggiorni il contesto. Una sequenza probabile può essere falsa. L’accuratezza si misura confrontando le risposte con riferimenti verificati.</p> <p>Con punteggi 2,6, 1,7 e 0,8 e temperatura 1, le probabilità arrotondate sono 63,6%, 25,9% e 10,5%. «Il cielo sembra rosso al tramonto» è uno dei percorsi possibili.</p></div></article>
- <aside><small>Calcolo effettivo</small><h3>Varia la temperatura e scegli la parola successiva.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
+ <aside><small>Calcolo effettivo</small><h3>Regola la variabilità e scegli la parola successiva.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="contesto" data-scene="server" data-act="Memoria">
  <article><small>ATTO 06　 /　 Mettere in discussione l’IA</small><h2>Che cosa resta <em>in vista?</em></h2>
@@ -76,9 +76,9 @@
 </section>
 <section id="training" data-scene="strade" data-act="Apprendimento">
  <article><small>ATTO 07　 /　 Mettere in discussione l’IA</small><h2>Che cosa cambia quando <em>si impara?</em></h2>
- <p>Durante l’addestramento il modello corregge i suoi parametri in base agli errori. Qui deve imparare a raddoppiare un numero. Qui il peso si avvicina a 2. Per capire se la regola funziona anche con numeri nuovi, osserva la prova con x = 3.</p>
- <div class="brief"><p>Usiamo due coppie pulite. Per x = 1 il valore atteso è 2. Il modello prevede w × x. L’errore quadratico è (w − 2)². Sottraiamo un quarto del gradiente 2(w − 2) a w. Verifichiamo poi su x = 3, con obiettivo 6. Un LLM usa molti parametri e tipicamente una perdita di entropia incrociata.</p>  <p>Partendo da zero il peso passa a 1 e poi a 1,5. L’errore scende da 4 a 1 e poi a 0,25. Su x = 3 la previsione passa da 0 a 3 e poi a 4,5. Un solo caso di prova non dimostra la capacità di generalizzare.</p></div></article>
- <aside><small>Calcolo effettivo</small><h3>Aggiorna il peso e osserva l’errore.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
+ <p>Il modello impara a raddoppiare un numero moltiplicandolo per un coefficiente (il peso). A ogni correzione il coefficiente si avvicina a 2. Osserva come cambia la previsione per x = 3.</p>
+ <div class="brief"><p>Usiamo due coppie pulite. Per x = 1 il valore atteso è 2. Il modello prevede w × x. L’errore quadratico è (w − 2)². Sottraiamo un quarto del gradiente 2(w − 2) a w. Verifichiamo poi su x = 3, con obiettivo 6. Un LLM usa molti parametri e tipicamente una perdita di entropia incrociata.</p>  <p>Partendo da zero il coefficiente passa a 1 e poi a 1,5. L’errore scende da 4 a 1 e poi a 0,25. Su x = 3 la previsione passa da 0 a 3 e poi a 4,5. Un solo caso di prova non dimostra la capacità di generalizzare.</p></div></article>
+ <aside><small>Calcolo effettivo</small><h3>Correggi la previsione e osserva l’errore.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="verifica" data-scene="biblioteca" data-act="Affidabilità">
  <article><small>ATTO 08　 /　 Mettere in discussione l’IA</small><h2>Ti fidi di <em>questa fonte?</em></h2>

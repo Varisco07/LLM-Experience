@@ -255,7 +255,7 @@ function preparaEsperimento(sezione) {
         ['.', '!', '?']
       ];
       const etichetta = document.createElement('label');
-      etichetta.textContent = 'Temperatura ';
+      etichetta.textContent = 'Variabilità della risposta ';
       const cursore = document.createElement('input');
       cursore.type = 'range';
       cursore.min = 0.2;
@@ -265,7 +265,7 @@ function preparaEsperimento(sezione) {
       etichetta.append(cursore);
       contenitore.prepend(etichetta);
       function aggiorna() {
-        etichetta.firstChild.data = 'Temperatura ' + cursore.value;
+        etichetta.firstChild.data = 'Variabilità della risposta ' + cursore.value;
         const punteggiGrezzi =
           passo === 2 && frase.endsWith('rosso') ? [1.5, 2.7, 0.5] : [2.6, 1.7, 0.8];
         const punteggi = punteggiGrezzi.map((n) => Math.exp(n / cursore.value));
@@ -341,7 +341,7 @@ function preparaEsperimento(sezione) {
       grafico.setAttribute('viewBox', '0 0 360 136');
       grafico.setAttribute('aria-hidden', 'true');
       grafico.innerHTML =
-        '<path d="M20 6V115H338M20 61H338M20 7H338" stroke="currentColor" opacity=".3" fill="none"/><path d="M20 7Q178 223 336 7" stroke="var(--blue)" stroke-width="2.5" fill="none"/><g fill="currentColor" font-size="10"><text x="1" y="12">4</text><text x="1" y="65">2</text><text x="1" y="118">0</text><text x="17" y="133">0</text><text x="154" y="133">peso = 2</text><text x="332" y="133">4</text><text x="144" y="18">Errore</text></g><circle cx="20" cy="7" r="6" fill="var(--amber)" stroke="white"/>';
+        '<path d="M20 6V115H338M20 61H338M20 7H338" stroke="currentColor" opacity=".3" fill="none"/><path d="M20 7Q178 223 336 7" stroke="var(--blue)" stroke-width="2.5" fill="none"/><g fill="currentColor" font-size="10"><text x="1" y="12">4</text><text x="1" y="65">2</text><text x="1" y="118">0</text><text x="17" y="133">0</text><text x="138" y="133">coefficiente = 2</text><text x="332" y="133">4</text><text x="144" y="18">Errore</text></g><circle cx="20" cy="7" r="6" fill="var(--amber)" stroke="white"/>';
       comandi.append(grafico);
       const indicatore = document.createElement('progress');
       indicatore.max = 4;
@@ -351,13 +351,13 @@ function preparaEsperimento(sezione) {
       misure.className = 'metrics';
       misure.setAttribute('aria-live', 'polite');
       comandi.append(misure);
-      function valutaPeso() {
+      function valutaCoefficiente() {
         indicatore.value = (parametro - 2) ** 2;
         grafico.querySelector('circle').style.transform =
           'translate(' + parametro * 79 + 'px,' + (108 - 27 * indicatore.value) + 'px)';
         misure.replaceChildren();
         for (const [nome, valore] of [
-          ['Peso', parametro],
+          ['Coefficiente del modello', parametro],
           ['Errore', indicatore.value],
           ['Prova · x = 3', 3 * parametro]
         ]) {
@@ -373,13 +373,13 @@ function preparaEsperimento(sezione) {
           misure.append(gruppo);
         }
         risultato.textContent =
-          'Per x = 1 il peso è anche la previsione. Obiettivo 2. Sul dato di prova il risultato atteso è 6.';
+          'Per x = 1 il coefficiente è anche la previsione. Obiettivo 2. Sul dato di prova il risultato atteso è 6.';
       }
-      creaPulsante('Aggiorna il peso', () => {
+      creaPulsante('Correggi la previsione', () => {
         parametro -= 0.5 * (parametro - 2);
-        valutaPeso();
+        valutaCoefficiente();
       });
-      valutaPeso();
+      valutaCoefficiente();
       break;
     }
     case 'verifica': {
