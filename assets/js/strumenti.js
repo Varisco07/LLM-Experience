@@ -7,22 +7,12 @@ const {capitoli, termini} = atlante;
 
 trova('.top-row').insertAdjacentHTML('beforeend', `
   <div class="strumenti">
-    <button id="presenta" aria-label="Presentazione" title="Presentazione"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg>Presentazione</button>
     <button id="tema"></button>
   </div>`);
 intestazione.insertAdjacentHTML('beforeend','<progress aria-label="Avanzamento della lettura" max="1" value="0"></progress>');
 document.body.insertAdjacentHTML('beforeend', `
   <button id="cima" hidden aria-label="Torna in cima" title="Torna in cima">↑</button>
-  <dialog id="schermo" aria-label="Presentazione">
-    <button class="chiudi">Esci</button>
-    <div id="diapositiva" aria-live="polite"></div>
-    <div class="comandi"><button id="prima">← Indietro</button><button id="dopo">Avanti →</button></div>
-  </dialog>
   <div id="definizione" role="tooltip" hidden></div>`);
-for (const pulsante of document.querySelectorAll('.chiudi')) {
-  pulsante.onclick = () => pulsante.closest('dialog').close();
-}
-
 // Riparte sempre dai percorsi originali, anche dopo più cambi di tema.
 function immagineDelTema(indirizzo) {
   return radice.classList.contains('chiaro')
@@ -76,32 +66,41 @@ if ('IntersectionObserver' in window) {
 // Ignora accenti e maiuscole nel confronto con i termini del glossario.
 const normalizza = testo => testo.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
-const schermata = trova('#schermo');
-const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Come impara una rete neurale, come genera una risposta e quali responsabilità abbiamo quando usiamo le sue previsioni per prendere decisioni.',immagine:'assets/images/hero.webp'}, ...capitoli];
-let posizione = 0;
-function mostraScheda(indice) {
-  posizione = Math.max(0, Math.min(indice, schede.length-1));
-  const {titolo,sintesi,immagine,domanda} = schede[posizione];
-  trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
-    <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
-  trova('#diapositiva h2').textContent = titolo;
-  trova('#diapositiva h2 + p').textContent = sintesi;
-  trova('#diapositiva strong').textContent = domanda || '';
-  trova('#prima').disabled = posizione === 0;
-  trova('#dopo').textContent = posizione === schede.length-1 ? 'Fine' : 'Avanti →';
-  schermata.scrollTop = 0;
+if (!document.body.classList.contains('chapter')) {
+  trova('.strumenti').insertAdjacentHTML('afterbegin', `<button id="presenta" aria-label="Presentazione" title="Presentazione"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg>Presentazione</button>`);
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="schermo" aria-label="Presentazione">
+    <button class="chiudi">Esci</button>
+    <div id="diapositiva" aria-live="polite"></div>
+    <div class="comandi"><button id="prima">← Indietro</button><button id="dopo">Avanti →</button></div>
+  </dialog>`);
+  trova('#schermo .chiudi').onclick = () => trova('#schermo').close();
+  const schermata = trova('#schermo');
+  const schede = [{titolo:'LLM ed Educazione Civica', sintesi:'Come impara una rete neurale, come genera una risposta e quali responsabilità abbiamo quando usiamo le sue previsioni per prendere decisioni.',immagine:'assets/images/hero.webp'}, ...capitoli];
+  let posizione = 0;
+  function mostraScheda(indice) {
+    posizione = Math.max(0, Math.min(indice, schede.length-1));
+    const {titolo,sintesi,immagine,domanda} = schede[posizione];
+    trova('#diapositiva').innerHTML = `<div><p class="eyebrow">${posizione+1} / ${schede.length}</p>
+      <h2></h2><p></p><strong></strong></div><img alt="" src="${percorso+immagineDelTema(immagine)}">`;
+    trova('#diapositiva h2').textContent = titolo;
+    trova('#diapositiva h2 + p').textContent = sintesi;
+    trova('#diapositiva strong').textContent = domanda || '';
+    trova('#prima').disabled = posizione === 0;
+    trova('#dopo').textContent = posizione === schede.length-1 ? 'Fine' : 'Avanti →';
+    schermata.scrollTop = 0;
+  }
+  trova('#presenta').onclick = () => {
+    const pagina = location.pathname;
+    mostraScheda(Math.max(0, schede.findIndex(voce => pagina.endsWith('/'+voce.pagina))));
+    schermata.showModal();
+  };
+  trova('#prima').onclick = () => mostraScheda(posizione-1);
+  trova('#dopo').onclick = () => posizione === schede.length-1 ? schermata.close() : mostraScheda(posizione+1);
+  schermata.onkeydown = evento => {
+    if (evento.key === 'ArrowRight') mostraScheda(posizione+1);
+    if (evento.key === 'ArrowLeft') mostraScheda(posizione-1);
+  };
 }
-trova('#presenta').onclick = () => {
-  const pagina = location.pathname;
-  mostraScheda(Math.max(0, schede.findIndex(voce => pagina.endsWith('/'+voce.pagina))));
-  schermata.showModal();
-};
-trova('#prima').onclick = () => mostraScheda(posizione-1);
-trova('#dopo').onclick = () => posizione === schede.length-1 ? schermata.close() : mostraScheda(posizione+1);
-schermata.onkeydown = evento => {
-  if (evento.key === 'ArrowRight') mostraScheda(posizione+1);
-  if (evento.key === 'ArrowLeft') mostraScheda(posizione-1);
-};
 
 // Sostituisce solo nodi di testo, lasciando intatti link, formule e titoli.
 function preparaGlossario() {

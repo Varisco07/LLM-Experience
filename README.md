@@ -46,7 +46,7 @@ Come fa una rete neurale a imparare dai dati? Perché una risposta convincente p
 
 Scarica il repository come ZIP, estrailo e apri `atlante.html`. Mantieni insieme le cartelle `pages` e `assets`. Il sito usa HTML, CSS, JavaScript e font locali. Per consultare le fonti esterne serve una connessione.
 
-- **Presentazione** apre le slide dal capitolo corrente. Usa le frecce per navigare ed Esc per uscire.
+- Nell’atlante **Presentazione** apre le slide. Nelle dispense il comando è assente. Usa le frecce per navigare ed Esc per uscire.
 - **Tema e ripresa della lettura** salvano le preferenze nel browser quando la memoria locale è disponibile.
 - **Glossario**: i termini sottolineati nei capitoli mostrano la definizione al passaggio del mouse o al tocco.
 
