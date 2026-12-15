@@ -35,3 +35,11 @@ footer{font:var(--mono)}
  small{margin-bottom:1.2em}
  .topics a{font-size:20px;padding:.65em 0}
 }
+#discriminazione{--photo:url(../images/viaggio/vette.webp)}
+#lavoro{--photo:url(../images/viaggio/citta.webp)}
+#costo{--photo:url(../images/viaggio/foresta.webp)}
+#valore{--photo:url(../images/viaggio/lago.webp)}
+.topics a{font-size:clamp(17px,1.6vw,36px);padding:.68em 0}
+.copy details{border-top:var(--rule);margin-top:1.5em}
+.copy summary{font-size:var(--text);padding:1em 0}
+.copy summary:before{flex:none}
