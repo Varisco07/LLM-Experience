@@ -249,19 +249,16 @@ function setupLab(section){
   button('Aggiorna il peso',()=>{w-=.5*(w-2);evaluateWeight()});evaluateWeight();break;
  }
  case 'verifica': {
-  const link=document.createElement('a');
-  link.href='https://arxiv.org/abs/1706.03762';link.textContent='Consulta il documento originale ↗';link.target='_blank';link.rel='noopener';
-  box.append(link);
   const statements=['Il lavoro è del 2017','Lo ha scritto Vaswani','Ha vinto il Nobel per il Transformer nel 2018'];
   const answers=['Corretto. La prima versione su arXiv risale a giugno 2017.','Incompleto. Ashish Vaswani è il primo di otto autori.','Inventato. Nessun Nobel del 2018 è stato assegnato per il Transformer.'];
-  output.textContent='Controlla anno, elenco degli autori e premi.';
+  output.textContent='Scegli una frase per verificare la risposta.';
   statements.forEach((text,i)=>{
    const claim=button(text,()=>{
     controls.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===claim));
     output.textContent=answers[i];
    });
   });
-  const nobel=link.cloneNode();nobel.href='https://www.nobelprize.org/all-nobel-prizes-2018/';nobel.textContent='Premi del 2018 ↗';box.append(nobel);break;
+  break;
  }
  case 'persone':
  choices(['Lavoro','Creatività','Scuola','Società'],i=>[

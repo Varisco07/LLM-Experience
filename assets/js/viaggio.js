@@ -65,9 +65,8 @@ function go(i,push=true){
  cancelAnimationFrame(frame);track();
 }
 function fromLocation(){
- const note=location.hash.startsWith('#note-');
- const i=scenes.findIndex(s=>(note?'#note-':'#')+s.id===location.hash);
- if(note&&i>0)return location.replace("dispense.html#cap-"+scenes[i].id);
+ const id=location.hash.slice(1).replace(/^note-/,'');
+ const i=scenes.findIndex(scene=>scene.id===id);
  go(Math.max(i,0),false);
 
 }
@@ -85,7 +84,7 @@ document.addEventListener('click',event=>{
  if(i>=0){scenes[i].tabIndex=-1;scenes[i].focus({preventScroll:true})}
 });
 $('#menu').onclick=$('#status').onclick=()=>{
- menu.querySelector('.more').href='dispense.html'+(current?'#cap-'+scenes[current].id:'');
+
  menu.showModal();
  preview(current);
  entries[current].scrollIntoView({block:'nearest'});
@@ -113,7 +112,7 @@ function changeMode(next){
  if(mode!=='show'&&next==='show')saved=current;
  mode=next;
  body.classList.toggle('present',mode==='show');
- body.classList.toggle('reading',mode==='read');
+
  body.classList.remove('black');
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',mode===b.id);
  if(mode==='show')document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -141,10 +140,10 @@ document.onkeydown=e=>{
  if(delta){e.preventDefault();go(current+delta)}
 };
 function applyMotion(){
- body.classList.toggle('still',paused||quality.value==='Lightweight'||mode==='read');
+ body.classList.toggle('still',paused||quality.value==='Lightweight');
  requestFrame();
  const still=body.classList.contains('still');
- $('#pause').disabled=mode==='read';
+
  $('#pause').classList.toggle('paused',still);
  $('#pause').setAttribute('aria-label',still?'Riprendi animazioni':'Pausa animazioni');
 }
@@ -208,12 +207,7 @@ function opening(bounds,still,time){
  const end=bounds[1];
  const height=innerHeight,width=innerWidth;
  const first=bounds[0],solo=mode==='show';
- if(mode==='read'){
-  intro.style.removeProperty('opacity');
-  intro.style.removeProperty('pointer-events');
-  intro.style.removeProperty('transform');
- }
- const inside=mode!=='read'&&(solo?current<2:end.bottom>0);
+ const inside=solo?current<2:end.bottom>0;
  figure.hidden=!model||!inside;
  if(!inside)return;
  const small=width<=900&&!(width>height&&height<=540);

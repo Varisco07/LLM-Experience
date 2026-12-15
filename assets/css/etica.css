@@ -16,18 +16,15 @@ em{color:#ffca9d}
 #domanda .heading{max-width:23em;align-self:start;font-size:clamp(40px,5vw,120px)}
 #domanda h2{font-size:inherit}
 .topics a{display:flex;align-items:center;gap:1em;font-size:clamp(21px,2.1vw,45px);letter-spacing:-.04em;border-top:var(--rule);padding:.8em 0}
-.topics span,.refs span{font:var(--mono);letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+.topics span{font:var(--mono);letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
 .copy p,details p{font-size:clamp(17px,1.3vw,26px);max-width:60ch;line-height:1.6}
 .copy>p:first-child{margin-top:0}
 h3,h4{font-size:clamp(23px,2vw,44px);line-height:1.2;font-weight:550;letter-spacing:-.035em;margin:1.4em 0 .45em}
 h4{border-top:var(--rule);padding-top:1.2em}
-.refs{display:grid;gap:.8em;margin:2em 0;font-size:var(--ui)}
-.refs a{width:fit-content;text-decoration:underline;text-underline-offset:.26em}
 .next{display:inline-block;color:var(--amber);padding:1em 0}
 .next:hover{text-decoration:underline}
-.assignment,footer{padding:1.6em var(--pad)}
+footer{padding:1.6em var(--pad)}
 footer{font:var(--mono)}
-#consegna{scroll-margin-top:var(--bar)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:850px){
  .scene{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2em;padding:calc(var(--bar) + 1em) var(--pad) 3em;background-image:linear-gradient(#05101da8,#07101be8 42%,#07101bfc),var(--photo)}

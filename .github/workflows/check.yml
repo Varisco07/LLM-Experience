@@ -25,17 +25,13 @@ jobs:
         run: |
           test -f index.html
           test -f 404.html
-          test -f GUIDA-CODICE.md
-          test -f assets/css/site.css
-          node --check assets/js/viaggio.js
-          node --check assets/js/dispense.js
-          node --check assets/js/lab.js
-          node --check assets/js/modello.js
-          node --check assets/js/ambiente.js
-          node --check assets/js/indice.js
-          node --check assets/js/strumenti.js
+          test -f assets/css/viaggio.css
+          test -f assets/css/etica.css
+          for script in assets/js/*.js; do
+            node --check "$script"
+          done
 
-          for pagina in index.html ia.html etica.html dispense.html atlante.html 404.html pages/*.html; do
+          for pagina in index.html etica.html 404.html; do
             grep -q '<title>' "$pagina"
             grep -q '<main' "$pagina"
             grep -q '<footer' "$pagina"

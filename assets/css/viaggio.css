@@ -337,7 +337,7 @@ dialog::backdrop{background:#050608a8}
 .preview strong{margin-top:.45em;font-size:clamp(45px,5vw,120px);font-weight:500;letter-spacing:-.065em;line-height:1;text-wrap:balance}
 .preview small{color:#ffcb98}
 .contents{display:flex;flex-direction:column;justify-content:center;padding:3svh 5vw;gap:2svh}
-form,.chapters a,.settings,.resources{display:flex;align-items:center;justify-content:space-between}
+form,.chapters a,.settings{display:flex;align-items:center;justify-content:space-between}
 form h3{margin:0;font:italic 400 clamp(44px,6svh,85px)/1.1 Georgia,serif;letter-spacing:-.055em}
 .chapters a{border-bottom:var(--rule);justify-content:flex-start;gap:1.5em;min-height:clamp(40px,5.55svh,89px);font-size:clamp(17px,2.4svh,40px);letter-spacing:-.035em;transition:padding .2s ease}
 .chapters a small{opacity:.65}
@@ -345,7 +345,7 @@ form h3{margin:0;font:italic 400 clamp(44px,6svh,85px)/1.1 Georgia,serif;letter-
 .chapters a[aria-current]{color:var(--blue)}
 .chapters a:is(:hover,:focus-visible){padding-left:.6em}
 .chapters a:is(:hover,:focus-visible,[aria-current]) svg{opacity:1}
-.resources,.settings{font-size:var(--ui);gap:10px;flex-wrap:wrap}
+.settings{font-size:var(--ui);gap:10px;flex-wrap:wrap}
 .settings select,.settings button{padding:.65em .9em;border-radius:4em}
 .settings select{margin-left:.5em}
 #director{background:var(--ink);color:var(--paper)}
@@ -428,7 +428,7 @@ body:not(.still) dialog[open]{animation:directory .3s ease-out}
 #training .lab output{order:2}
 #training .lab button,#contesto .lab button{background:var(--blue);color:var(--contrast);border-color:transparent}
 #training .lab button:hover,#contesto .lab button:hover{background:white}
-#futuro .end svg,.resources svg,details a svg,#director svg{vertical-align:middle}
+#futuro .end svg,details a svg,#director svg{vertical-align:middle}
 @media(min-width:901px){
  #attenzione{grid-template-columns:48% 44%}
  #attenzione h2{font-size:5.8vw}
@@ -566,36 +566,11 @@ body:not(.home) .gesture{display:none}
  #training .lab svg{background:#0208114d}
 }
 
-/* Approfondimenti nella scena corrente */
 .basics{border:1px solid currentColor;border-radius:3em;padding:.6em 1em;white-space:nowrap}
-.actions{display:flex;align-items:center;gap:clamp(14px,2vw,40px);flex-wrap:wrap}
-a.more{color:var(--blue);display:inline-flex;align-items:center;gap:.55em;padding:12px 0;font-size:var(--ui)}
-a.more:before{content:'+';display:grid;place-items:center;border:1px solid;border-radius:50%;width:1.55em;height:1.55em}
-a.more:hover{text-decoration:underline;text-underline-offset:.35em}
+.actions{display:flex}
 .brief{display:none}
-.reading .brief,body:not(.live) .brief{display:block}
-.notes{line-height:1.65;font-size:17px;font-weight:400;overflow-wrap:anywhere;letter-spacing:-.012em}
-.notes .topic{border-top:1px solid #9098a760;margin-top:1.8em;padding-top:1.8em}
-.notes h3{margin:0 0 .65em;font:550 1.52em/1.18 Inter,sans-serif;letter-spacing:-.042em}
-.notes h4,.notes dt{margin:1.25em 0 .35em;font-weight:650}
-.notes :is(p,li,dd){font:inherit;max-width:none;letter-spacing:inherit;margin:.7em 0}
-.notes .abstract p{font-size:1.15em}
-.notes a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;display:inline;padding:0}
-.notes small,.source-type{font:var(--mono);display:block;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin:0 0 .65em}
-.notes ul,.notes ol{padding-left:1.2em}
-.notes .source-list{padding:0;list-style:none}
-.source-list li{padding-block:.8em}
-.table-wrap{overflow:auto}
-.notes table{border-collapse:collapse;font-size:.92em;min-width:480px}
-.notes td,.notes th{padding:.75em;text-align:left;border-bottom:1px solid #9098a760;vertical-align:top}
+body:not(.live) .brief{display:block}
 @media(max-width:700px){
- .basics{font-size:12px;padding:.55em .72em}
- .actions{gap:12px}
- .actions .more,.actions .cta{font-size:13px}
- .actions .cta{gap:.65em;padding-inline:1.05em}
- .notes{font-size:16px}
+ .basics{font-size:13px;padding:.55em .9em}
+ .actions .cta{font-size:13px;gap:.65em;padding-inline:1.05em}
 }
-.notes .refs{display:flex;flex-wrap:wrap;gap:.45em 1em;font-size:.84em;margin-top:1.2em}
-.notes .refs span{font:var(--mono);text-transform:uppercase;align-self:center}
-.notes meter{display:block;width:100%;margin-bottom:.75em}
-.notes meter::-webkit-meter-optimum-value{background:var(--blue)}
