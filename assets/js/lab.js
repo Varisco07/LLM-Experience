@@ -40,7 +40,7 @@ function setupLab(section){
   function select(index){
    section.dataset.phase=index;
    [...stages.children].forEach((el,j)=>el.setAttribute('aria-pressed',j===index));
-   section.querySelector('h3').innerHTML='<span>0'+(index+1)+'</span>'+names[index];
+   section.querySelector('aside h3').innerHTML='<span>0'+(index+1)+'</span>'+names[index];
    output.textContent=explanations[index];
    const sample=section.querySelector('.sample');
    const examples=[

@@ -2,7 +2,7 @@
 
 ## Dentro un LLM · The Intelligence Journey
 
-Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L’indice include le anteprime delle scene su desktop e porta ai dieci atti, all’[atlante originale](atlante.html#esplora) e alle slide. Il menu **Dispense** apre i singoli capitoli o il [sommario delle sedici dispense](dispense.html). **Lettura** espande esempi, spiegazioni e riferimenti. Senza JavaScript apri manualmente «Nota tecnica».
+Apri [la home](index.html). In **Esplora** scorri o usa le frecce. **Approfondimenti** apre i testi del tema corrente. Dal selettore puoi raggiungere ogni argomento, incluse le fonti e il glossario nell’atto 08. In **Lettura** i testi sono già aperti. [IA e LLM](ia.html) introduce i concetti di base. I vecchi indirizzi rimandano alla home.
 
 **Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento. Per PC lenti seleziona Indice → Grafica → Leggera.
 
@@ -24,45 +24,6 @@ In Settings → Pages → Source scegli GitHub Actions. Usa un branch di revisio
 
 [Mappa](docs/content-map.md) · [Storyboard](docs/storyboard.md) · [Test e valutazioni](docs/quality-report.md)
 
-## Archivio del progetto originale
-
-Le indicazioni successive su tema, slide e glossario riguardano l’atlante e i capitoli. I collegamenti pubblici puntano alla versione online del progetto e non attestano la pubblicazione di questo aggiornamento.
-
-
-**[Apri il sito](https://varisco07.github.io/LLM-Experience/) · [Scarica le slide](https://varisco07.github.io/LLM-Experience/assets/presentazione.pdf)**
-
-Come fa una rete neurale a imparare dai dati? Perché una risposta convincente può essere falsa? Chi risponde delle decisioni prese con l’IA? Il progetto della classe **5Bi** collega il funzionamento dei modelli linguistici alle conseguenze del loro uso a scuola, sul lavoro e nella società.
-
-## Percorsi di lettura
-
-| Percorso | Capitoli |
-| --- | --- |
-| Le basi | [Apprendimento](pages/fondamenti.html) · [Verifica degli errori](pages/uomo-macchina.html) · [Coscienza](pages/coscienza.html) · [Ruolo umano](pages/umanita.html) |
-| I chatbot | [Modelli linguistici](pages/llm.html) · [AGI e ASI](pages/agi-asi.html) · [Infrastrutture](pages/infrastrutture.html) · [Sicurezza](pages/ai-safety.html) |
-| Etica e società | [Etica e privacy](pages/etica.html) · [Diritti e AI Act](pages/societa.html) · [Lavoro](pages/lavoro.html) · [Economia](pages/economia.html) |
-| Futuro e risorse | [Scenari](pages/futuro.html) · [Competenze](pages/competenze.html) · [Conclusioni e dibattito](pages/conclusioni.html) · [Fonti e glossario](pages/fonti.html) |
-
-## Uso offline
-
-Scarica il repository come ZIP, estrailo e apri `atlante.html`. Mantieni insieme le cartelle `pages` e `assets`. Il sito usa HTML, CSS, JavaScript e font locali. Per consultare le fonti esterne serve una connessione.
-
-- Nell’atlante **Presentazione** apre le slide. Nelle dispense il comando è assente. Usa le frecce per navigare ed Esc per uscire.
-- **Tema e ripresa della lettura** salvano le preferenze nel browser quando la memoria locale è disponibile.
-- **Glossario**: i termini sottolineati nei capitoli mostrano la definizione al passaggio del mouse o al tocco.
-
-## Sviluppo e pubblicazione
-
-La [guida al codice](GUIDA-CODICE.md) contiene l’albero del repository, il flusso dei dati e la spiegazione delle funzioni più complesse.
-
-Per una modifica crea un ramo `feature/` da `main`. Dopo aver modificato i capitoli, esegui dalla radice con Node.js.
-
-```sh
-for file in assets/js/*.js; do node --check "$file" || exit 1; done
-git diff --check
-```
-
-`assets/js/indice.js` è un file di dati statico: contiene titoli, sintesi, domande aperte e definizioni usati da presentazione, glossario e ripresa della lettura. Se cambi il titolo, la sintesi o la domanda aperta di un capitolo, aggiorna a mano le voci corrispondenti. Il PDF è un file separato e va aggiornato a parte se cambiano le slide. Apri una pull request verso `main`. [GitHub Actions](https://github.com/Varisco07/LLM-Experience/actions) verifica pagine, percorsi, ancore e indice. Su `main` pubblica il sito su GitHub Pages con il workflow dedicato.
-
 ## Autori e materiali
 
-Nicolò Varisco e Manuel Greco, classe 5Bi. [Crediti e licenze](CREDITS.md) · [Come abbiamo usato l’IA](pages/conclusioni.html)
+Nicolò Varisco e Manuel Greco, classe 5Bi. [Crediti e licenze](CREDITS.md)
