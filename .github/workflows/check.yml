@@ -45,6 +45,7 @@ jobs:
               esac
               # Se il link inizia con #, la sezione si trova nella pagina corrente.
               percorso_relativo=${indirizzo%%#*}
+              percorso_relativo=${percorso_relativo%%\?*}
               destinazione="$pagina"
               if [[ -n "$percorso_relativo" ]]; then
                 destinazione="$(dirname "$pagina")/$percorso_relativo"
