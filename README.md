@@ -4,15 +4,13 @@
 
 [Home](index.html) contiene il modello interattivo e i dieci atti. [Etica](etica.html) raccoglie i temi di educazione civica e la domanda per il dibattito.
 
-**Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento. Per PC lenti seleziona Indice → Grafica → Leggera.
-
-Per due schermi apri Indice → Apri regia, sposta la finestra sul monitor del relatore e avvia Presentazione nella finestra principale. La regia usa il riferimento diretto alla finestra della stessa origine. Richiede popup consentiti e non funziona tra computer diversi. Il timer parte all’apertura. Oscura / mostra copre lo schermo. Chiudendo la regia la copertura si disattiva.
+**Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento.
 
 ## Come esplorare il modello
 
-In copertina usa **Scomponi** e **Ricomponi** per osservare la struttura. Scorri dal lago verso il modello oppure premi **Inizia il viaggio**. Seleziona un piano, il suo nome o le frecce accanto alla fase. Ogni fase mostra cosa accade alla frase. Su telefono il testo segue il disegno. Trascina il modello in copertina per spostarlo e ruotarlo. Un doppio clic lo ricentra. Puoi anche usare le frecce dopo averlo selezionato con Tab. I passaggi fra le scene usano fotografie locali e una superficie di punti e linee in Canvas. Il profilo Leggera disattiva le transizioni. Il collegamento **Torna al viaggio** riporta alla scena associata nella mappa.
+In copertina usa **Scomponi** e **Ricomponi** per osservare la struttura. Scorri dal lago verso il modello oppure premi **Inizia il viaggio**. Seleziona un piano, il suo nome o le frecce accanto alla fase. Ogni fase mostra cosa accade alla frase. Su telefono il testo segue il disegno. Trascina il modello in copertina per spostarlo e ruotarlo. Un doppio clic lo ricentra. Puoi anche usare le frecce dopo averlo selezionato con Tab. I passaggi fra le scene usano fotografie locali e una superficie di punti e linee in Canvas.
 
-Il profilo Bilanciata limita la risoluzione del disegno. Cinema aumenta il dettaglio. Leggera mostra stati fermi. La preferenza di movimento ridotto del dispositivo viene rispettata. Le simulazioni lavorano nel browser su esempi didattici. Le frasi digitate restano nella pagina. Non serve un account o un servizio di intelligenza artificiale.
+La preferenza di movimento ridotto del dispositivo viene rispettata. Le simulazioni lavorano nel browser su esempi didattici. Le frasi digitate restano nella pagina. Non serve un account o un servizio di intelligenza artificiale.
 
 Il percorso principale si trova in `index.html`. Le regole grafiche sono in `assets/css/viaggio.css`. Il disegno viene da `assets/js/modello.js`, gli esperimenti da `assets/js/lab.js` e la navigazione da `assets/js/viaggio.js`. Le immagini di scena e le alternative statiche sono in `assets/images/viaggio/`. Le figure dei capitoli conservano i due temi originali.
 
