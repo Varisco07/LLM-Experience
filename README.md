@@ -2,9 +2,9 @@
 
 ## Dentro un LLM · The Intelligence Journey
 
-[IA ed etica](dispense.html) propone un caso interattivo su scuola e privacy. La [consegna](dispense.html#consegna) riporta i requisiti del progetto.
+[IA ed etica](etica.html) propone un caso interattivo su scuola e privacy. La [consegna](etica.html#consegna) riporta i requisiti del progetto.
 
-Apri [la home](index.html). In **Esplora** scorri o usa le frecce. **Approfondimenti** apre i testi del tema corrente. Dal selettore puoi raggiungere ogni argomento, incluse le fonti e il glossario nell’atto 08. In **Lettura** i testi sono già aperti. [IA e LLM](ia.html) introduce i concetti di base. I vecchi indirizzi rimandano alla home.
+Apri [la home](index.html). In **Esplora** scorri o usa le frecce. **Approfondimenti** apre i testi del tema corrente. Le [dispense](dispense.html) hanno un indice di dieci capitoli, con fonti e glossario nel capitolo 08. [IA e LLM](ia.html) introduce i concetti di base.
 
 **Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento. Per PC lenti seleziona Indice → Grafica → Leggera.
 

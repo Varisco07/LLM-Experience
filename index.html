@@ -3,9 +3,9 @@
 <title>Dentro un LLM · The Intelligence Journey</title>
 <meta name="description" content="Dai token alla cittadinanza digitale. Dieci esperimenti per capire come scrive un modello linguistico.">
 <meta property="og:title" content="Dentro un LLM"><meta property="og:type" content="website"><meta property="og:description" content="Un viaggio interattivo tra linguaggio, scelte e responsabilità.">
-<link rel="icon" href="assets/images/strati.svg"><link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/viaggio.css?v=semplice1">
+<link rel="icon" href="assets/images/strati.svg"><link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/viaggio.css?v=dispense2">
 <link rel="preload" as="image" href="assets/images/viaggio/lago.webp">
-<script defer src="assets/js/ambiente.js"></script><script defer src="assets/js/modello.js?v=semplice1"></script><script defer src="assets/js/lab.js?v=semplice1"></script><script defer src="assets/js/viaggio.js?v=semplice1"></script>
+<script defer src="assets/js/ambiente.js"></script><script defer src="assets/js/modello.js?v=dispense2"></script><script defer src="assets/js/lab.js?v=dispense2"></script><script defer src="assets/js/viaggio.js?v=dispense2"></script>
 <body><a class="skip" href="#esplora">Vai al primo atto</a>
 <header>
 <a class="brand" href="#origine"><img width="38" height="38" src="assets/images/strati.svg" alt="">LLM<span>Experience</span></a>
@@ -14,7 +14,7 @@
  <button id="read" aria-label="Lettura"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Lettura</button>
  <button id="show" aria-label="Presentazione"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8m-4-4v4M10 8l4 2.5L10 13z"/></svg><span>Presentazione</span></button>
 </nav>
-<a class="basics" href="dispense.html">IA ed etica</a>
+<a class="basics" href="dispense.html">Dispense</a>
 <button class="js" id="menu" aria-label="Indice" aria-haspopup="dialog">Indice <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
 
 </header>
@@ -23,36 +23,17 @@
  <div class="landscape" aria-hidden="true"><div class="lake"></div><div class="mist"></div></div>
  <figure aria-hidden="true"><canvas id="core"></canvas></figure>
  <section id="origine" data-act="Origine"><article>
- <small><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M16 1v10" transform="rotate(0 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(20 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(40 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(60 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(80 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(100 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(120 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(140 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(160 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(180 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(200 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(220 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(240 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(260 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(280 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(300 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(320 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(340 16 16)" stroke="currentColor" stroke-width="1.8"/></svg><a href="dispense.html">Educazione civica · IA ed etica ↗</a></small>
+ <small><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M16 1v10" transform="rotate(0 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(20 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(40 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(60 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(80 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(100 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(120 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(140 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(160 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(180 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(200 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(220 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(240 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(260 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(280 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(300 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(320 16 16)" stroke="currentColor" stroke-width="1.8"/><path d="M16 1v10" transform="rotate(340 16 16)" stroke="currentColor" stroke-width="1.8"/></svg>The Intelligence Journey</small>
  <h1>Dentro<br><em>un</em> LLM</h1>
  <p>Come sceglie le parole un modello linguistico? Segui il viaggio di una frase.</p>
- <div class="actions"><a class="cta" href="#esplora">Inizia il viaggio <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><button class="open-notes js">Approfondimenti</button></div>
+ <div class="actions"><a class="cta" href="#esplora">Inizia il viaggio <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="more" href="dispense.html">Approfondimenti</a></div>
  </article>
  <button id="grip" class="js" aria-label="Trascina per ruotare il modello. Usa anche i tasti freccia." title="Trascina per spostare e ruotare. Doppio clic per ricentrare."></button>
  <button class="js" id="unfold" aria-pressed="false"><span></span><b>Scomponi</b></button><span class="gesture">Trascina per ruotare</span>
  </section>
 <section id="esplora" data-act="Dentro il modello">
  <article><small>ATTO 01　 /　 Dentro il modello</small><h2>Come nasce <em>una risposta?</em></h2><p>Segui «Il cielo è» dentro un grande modello linguistico (LLM).</p>
- <details class="more" id="note-esplora"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Durante l’inferenza il modello usa i parametri appresi per calcolare una continuazione. Ripete il calcolo includendo ogni nuovo token, fino a un criterio di arresto. Eventuali ricerche in archivi richiedono strumenti aggiuntivi.</p>  <p>Dal testo «Il cielo è» si ottiene una sequenza di identificatori. Il modello ne trasforma i vettori usando, fra l’altro, l’attenzione. Dopo aver scelto «blu» tra le continuazioni possibili, usa la frase estesa per il passo seguente.</p></div><div class="topic">
-<h3>Che cosa vuol dire AGI?</h3>
-<p>AGI significa intelligenza artificiale generale. Con questo termine si indica un sistema ipotetico in grado di apprendere e affrontare un’ampia varietà di compiti cognitivi, adattandosi a situazioni che chi lo ha progettato non aveva previsto.</p>
-<p>La difficoltà è capire se il sistema ha imparato un metodo trasferibile o riconosce problemi già incontrati. Per distinguerli si possono cambiare le regole del compito e misurare quante informazioni nuove servono per adattarsi. Non esiste una soglia di AGI accettata da tutti.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.02462">Levels of AGI: Operationalizing Progress on the Path to AGI · 2023</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1803.10122">World Models · 2018</a><a target="_blank" rel="noopener" href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026 · 2026</a>
-</div></div>
-<div class="topic">
-<h3>E la superintelligenza?</h3>
-<p>Con ASI, superintelligenza artificiale, si indica l’ipotesi di un sistema che superi ampiamente le migliori capacità umane in molti ambiti cognitivi, compresi quelli che richiedono pianificazione e ricerca.</p>
-<p>Per sostenere una conclusione così ampia servirebbero risultati ripetibili in discipline diverse, prove indipendenti e confronti a parità di strumenti disponibili. Il primato in un singolo compito non permette di dedurre le prestazioni negli altri, né di prevedere quando una simile tecnologia potrebbe esistere.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.02462">Levels of AGI: Operationalizing Progress on the Path to AGI · 2023</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1803.10122">World Models · 2018</a><a target="_blank" rel="noopener" href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026 · 2026</a><a target="_blank" rel="noopener" href="https://www.iea.org/reports/energy-and-ai">Energy and AI · 2025</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Se un’IA propone un esperimento, chi dovrebbe decidere se farlo partire?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Durante l’inferenza il modello usa i parametri appresi per calcolare una continuazione. Ripete il calcolo includendo ogni nuovo token, fino a un criterio di arresto. Eventuali ricerche in archivi richiedono strumenti aggiuntivi.</p>  <p>Dal testo «Il cielo è» si ottiene una sequenza di identificatori. Il modello ne trasforma i vettori usando, fra l’altro, l’attenzione. Dopo aver scelto «blu» tra le continuazioni possibili, usa la frase estesa per il passo seguente.</p></div><a class="more" href="dispense.html#cap-esplora">Approfondimenti</a></article>
  <aside><small>Esempio illustrativo</small><h3>Le fasi dell’inferenza</h3>
  <div class="phases"><button aria-label="Fase precedente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Fase successiva"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
  <div class="sample" aria-label="Esempio illustrativo"></div><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
@@ -61,794 +42,47 @@
 </div>
 <section id="token" data-scene="silicio" data-act="Linguaggio">
  <article><small>ATTO 02　 /　 Linguaggio</small><h2>Le parole <em>si dividono.</em></h2><p>Per leggere «incredibile», un modello potrebbe incontrare prima «in» e poi altri frammenti. Il vocabolario determina i confini.</p>
- <details class="more" id="note-token"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Un tokenizer associa ogni frammento a un identificatore. Spazi e accenti possono cambiare la sequenza. Qui dividiamo le parole in gruppi di massimo quattro caratteri e contiamo anche gli spazi, indicati con un punto centrale.</p> <p>Con la regola di questa prova, «Incredibile!» si divide in «Incr», «edib», «ile» e «!». Un solo termine e un segno di punteggiatura producono quattro frammenti.</p></div><div class="topic"><h3>Come funziona un LLM?</h3>
-<p>Il primo passaggio è la <strong>tokenizzazione</strong>. Un algoritmo divide il testo in unità del suo vocabolario, i token. Un token può comprendere una parola, una sua parte, uno spazio o un segno di punteggiatura. A ogni token corrisponde un numero identificativo.</p>
-<p>L’identificativo serve a recuperare una lista di valori appresi durante l’addestramento, chiamata <strong>vettore</strong>. Questa rappresentazione permette alla rete di confrontare e combinare informazioni. Il modello tiene conto anche della posizione dei token, perché cambiare l’ordine delle parole può cambiare il significato della frase.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need · 2017</a>
-</div></div>
-</div></details></article>
+ <div class="brief"><p>Un tokenizer associa ogni frammento a un identificatore. Spazi e accenti possono cambiare la sequenza. Qui dividiamo le parole in gruppi di massimo quattro caratteri e contiamo anche gli spazi, indicati con un punto centrale.</p> <p>Con la regola di questa prova, «Incredibile!» si divide in «Incr», «edib», «ile» e «!». Un solo termine e un segno di punteggiatura producono quattro frammenti.</p></div><a class="more" href="dispense.html#cap-token">Approfondimenti</a></article>
  <aside><small>Simulazione didattica</small><h3>Scrivi una frase e seleziona un token.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="vettori" data-scene="vette" data-act="Significato">
  <article><small>ATTO 03　 /　 Significato</small><h2>Quanto dista un gatto da <em>un cane?</em></h2><p>Un embedding rappresenta un token con una lista di numeri. Contesti d’uso simili possono avvicinare due rappresentazioni.</p>
- <details class="more" id="note-vettori"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>I vettori reali hanno molte dimensioni. Possiamo confrontarne la direzione con la similarità coseno. Nella mappa le posizioni sono disegnate a mano in due dimensioni. Cane e gatto condividono contesti domestici, treno e bus quelli di viaggio.</p>  <p>Nel disegno la tigre è vicina al gatto, mentre tram, treno e bus formano un altro gruppo. La vicinanza dipende dalle coordinate scelte e non misura una proprietà universale delle parole.</p></div><div class="topic">
-<h3>Cosa capiamo da una chat?</h3>
-<p>Un modello linguistico ha appreso le relazioni tra situazioni, descrizioni di emozioni e frasi in prima persona. Può produrre un resoconto coerente del dolore perché ha appreso come viene descritto. Da questo risultato linguistico, da solo, non possiamo stabilire se provi dolore.</p>
-<p>Nel test di Turing una persona scambia messaggi senza vedere chi le risponde. Deve capire se sta scrivendo a una persona o a una macchina. Anche se la macchina riesce a sembrare umana, il test non ci dice se prova qualcosa.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://doi.org/10.1093/mind/LIX.236.433">Computing Machinery and Intelligence · 1950</a><a target="_blank" rel="noopener" href="https://doi.org/10.1017/S0140525X00005756">Minds, brains, and programs · 1980</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.08708">Consciousness in Artificial Intelligence · 2023</a>
-</div></div>
-<div class="topic"><h3>Che cosa possiamo misurare?</h3>
-<p>La stessa risposta può derivare da processi interni molto diversi. Un sistema può recuperare una frase fissa, un altro può costruirla in base al contesto. Se osserviamo soltanto la frase finale perdiamo l’informazione sul processo che l’ha prodotta.</p>
-<p>Analizzare i meccanismi interni permette di studiare memoria, attenzione e capacità di integrare informazioni. Rimane controverso quali di queste proprietà siano necessarie o sufficienti per la coscienza. Non disponiamo di un test condiviso che risolva la questione per le macchine.</p>
-<ul>
-<li>Se giudichi il comportamento, entrambi superano la stessa prova descritta.</li>
-<li>Se conta l’organizzazione causale, chiediti quali osservazioni potrebbero rivelare una differenza.</li>
-<li>Quali indizi considereresti pertinenti per valutare l’esperienza soggettiva?</li>
-</ul></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Che prova ti convincerebbe che una macchina può provare emozioni?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>I vettori reali hanno molte dimensioni. Possiamo confrontarne la direzione con la similarità coseno. Nella mappa le posizioni sono disegnate a mano in due dimensioni. Cane e gatto condividono contesti domestici, treno e bus quelli di viaggio.</p>  <p>Nel disegno la tigre è vicina al gatto, mentre tram, treno e bus formano un altro gruppo. La vicinanza dipende dalle coordinate scelte e non misura una proprietà universale delle parole.</p></div><a class="more" href="dispense.html#cap-vettori">Approfondimenti</a></article>
  <aside><small>Rappresentazione concettuale</small><h3>Scegli un punto e confronta i suoi vicini.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="attenzione" data-scene="orbita" data-act="Relazioni">
  <article><small>ATTO 04　 /　 Relazioni</small><h2>A chi si riferisce <em>«lei»?</em></h2><p>In «Ada legge perché lei ama i libri», il pronome richiama Ada. L’attention combina informazioni dei token disponibili con pesi diversi.</p>
- <details class="more" id="note-attenzione"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>In un Transformer causale ogni posizione può usare se stessa e le precedenti. Più teste, in più strati, confrontano query e chiavi per pesare i valori. I collegamenti disegnati sono esempi inventati e non spiegano da soli la decisione del modello.</p>  <p>Nel nostro esempio il pronome «lei» assegna ad Ada un peso di 0,75. La parola «libri» collega invece le due azioni di leggere e amare. Sono numeri costruiti per mostrare il meccanismo.</p></div><div class="topic"><h3>Perché serve il contesto?</h3>
-<p>La maggior parte dei chatbot moderni usa una rete chiamata <strong>Transformer</strong>. In ogni strato, un meccanismo chiamato attenzione stabilisce quanto ciascun token disponibile contribuisce alla rappresentazione della posizione che si sta elaborando.</p>
-<p>Come si stabiliscono questi contributi? Lo strato ricava da ogni vettore tre nuove rappresentazioni, dette richiesta, chiave e valore. Confronta la richiesta della posizione corrente con le chiavi delle posizioni accessibili. Trasforma i punteggi ottenuti in pesi che sommano a uno e li usa per combinare i valori.</p>
-<p>Per questo “pesca” può assumere rappresentazioni diverse dopo “mangio una” e dopo “vado a”. Più gruppi di attenzione lavorano in parallelo e una rete interna a ogni strato elabora il risultato. Ripetendo il processo, il modello integra informazioni anche da parole distanti.</p>
-<p>La <strong>finestra di contesto</strong> limita il numero di token che il modello può elaborare insieme. Se una parte della conversazione viene esclusa, il modello può usarla solo se il sistema gliela fornisce di nuovo, per intero o in forma riassunta.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need · 2017</a><a target="_blank" rel="noopener" href="https://www.jmlr.org/papers/v23/21-0998.html">Switch Transformers · 2022</a>
-</div></div>
-<div class="topic">
-<h3>Quando un test solo non basta</h3>
-<p>Verificare un programma significa confrontare il comportamento osservato con quello richiesto. Un test superato conferma che il programma ha funzionato per quei dati. Basta invece un solo risultato errato per smentire la pretesa che funzioni sempre.</p>
-<p>Per scegliere prove utili dividiamo i dati in gruppi che potrebbero attivare comportamenti diversi. Controlliamo anche i confini tra gruppi e gli ingressi per cui il problema potrebbe non avere soluzione.</p>
-<p><strong>Una prova concreta.</strong> Se un programma cerca il massimo di una lista partendo da zero, supera un test con numeri positivi. Con soli numeri negativi restituisce zero, che non appartiene alla lista. Per una lista non vuota si può partire dal primo elemento. Per una lista vuota occorre decidere esplicitamente come segnalare l’assenza di un massimo.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://doi.org/10.1093/mind/LIX.236.433">Computing Machinery and Intelligence · 1950</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.08708">Consciousness in Artificial Intelligence · 2023</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.02462">Levels of AGI: Operationalizing Progress on the Path to AGI · 2023</a>
-</div></div>
-<div class="topic">
-<h3>Altre prove in classe</h3>
-<p>Scegliamo una prova dalla tabella. Facciamola prima da soli e poi con il chatbot. Se arriviamo a due risposte diverse, confrontiamo i passaggi per trovare il punto in cui cambia il ragionamento.</p>
-<div class="table-wrap" role="region" aria-label="Capacità" tabindex="0"><table>
-<thead><tr>
-<th scope="col">Capacità</th>
-<th scope="col">Persone</th>
-<th scope="col">IA</th>
-<th scope="col">Prova in classe</th>
-</tr></thead>
-<tbody>
-<tr>
-<th scope="row">Memoria</th>
-<td>Ricordiamo anche grazie alle esperienze.</td>
-<td>Usa i messaggi che può leggere e, a volte, le informazioni che ha salvato.</td>
-<td>Riprendere un dettaglio dopo una lunga chat.</td>
-</tr>
-<tr>
-<th scope="row">Ragionamento</th>
-<td>Possiamo spiegare perché scegliamo una soluzione.</td>
-<td>Può proporre più soluzioni, anche sbagliate.</td>
-<td>Cambiare un dato del problema.</td>
-</tr>
-<tr>
-<th scope="row">Apprendimento</th>
-<td>Facciamo pratica e correggiamo gli errori.</td>
-<td>Può usare gli esempi dati nella chat.</td>
-<td>Provare un esercizio diverso.</td>
-</tr>
-<tr>
-<th scope="row">Creatività</th>
-<td>Partiamo anche dai nostri gusti e ricordi.</td>
-<td>Può proporre più versioni della stessa idea.</td>
-<td>Inventare due finali per una storia.</td>
-</tr>
-
-<tr>
-<th scope="row">Velocità</th>
-<td>Con la pratica diventiamo più veloci.</td>
-<td>Il tempo dipende anche dai server.</td>
-<td>Cronometrare il lavoro, correzioni comprese.</td>
-</tr>
-</tbody>
-</table></div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Cosa cambieresti nella consegna per capire se la soluzione funziona anche in un caso nuovo?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>In un Transformer causale ogni posizione può usare se stessa e le precedenti. Più teste, in più strati, confrontano query e chiavi per pesare i valori. I collegamenti disegnati sono esempi inventati e non spiegano da soli la decisione del modello.</p>  <p>Nel nostro esempio il pronome «lei» assegna ad Ada un peso di 0,75. La parola «libri» collega invece le due azioni di leggere e amare. Sono numeri costruiti per mostrare il meccanismo.</p></div><a class="more" href="dispense.html#cap-attenzione">Approfondimenti</a></article>
  <aside><small>Simulazione didattica</small><h3>Seleziona una parola per vedere i legami illustrativi.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="previsione" data-scene="stelle" data-act="Generazione">
  <article><small>ATTO 05　 /　 Generazione</small><h2>E dopo, <em>quale parola?</em></h2><p>Il modello assegna un punteggio a ogni possibile continuazione. Una temperatura bassa concentra la probabilità sulle opzioni favorite.</p>
- <details class="more" id="note-previsione"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Applichiamo softmax ai punteggi sintetici divisi per la temperatura. Con valori più alti il divario si riduce. Scegliendo una parola aggiorni il contesto. Una sequenza probabile può essere falsa. L’accuratezza si misura confrontando le risposte con riferimenti verificati.</p> <p>Con punteggi 2,6, 1,7 e 0,8 e temperatura 1, le probabilità arrotondate sono 63,6%, 25,9% e 10,5%. «Il cielo sembra rosso al tramonto» è uno dei percorsi possibili.</p></div><div class="topic"><h3>Dal testo alla risposta</h3>
-<p>Dall’ultimo strato il modello ricava un punteggio per ogni token del vocabolario. Una funzione chiamata <strong>softmax</strong> trasforma questi punteggi in probabilità che, sommate, danno il 100%.</p>
-<p>Il programma può scegliere il token più probabile oppure estrarne uno in base alle probabilità. La <strong>temperatura</strong> regola quanto pesano le differenze tra i punteggi prima della conversione. Abbassandola si favoriscono i primi candidati, alzandola si rendono più probabili anche le alternative.</p>
-<p>Il token scelto diventa parte del contesto. Il modello ricalcola le probabilità per la posizione successiva. Questo ciclo, chiamato generazione autoregressiva, termina quando viene generato un segnale di fine o si raggiunge un limite impostato dal programma.</p>
-<ol class="flow"><li>Token e vettori</li><li>Attenzione al contesto</li><li>Probabilità dei token</li><li>Scelta e nuovo contesto</li></ol>
-</div>
-</div></details></article>
+ <div class="brief"><p>Applichiamo softmax ai punteggi sintetici divisi per la temperatura. Con valori più alti il divario si riduce. Scegliendo una parola aggiorni il contesto. Una sequenza probabile può essere falsa. L’accuratezza si misura confrontando le risposte con riferimenti verificati.</p> <p>Con punteggi 2,6, 1,7 e 0,8 e temperatura 1, le probabilità arrotondate sono 63,6%, 25,9% e 10,5%. «Il cielo sembra rosso al tramonto» è uno dei percorsi possibili.</p></div><a class="more" href="dispense.html#cap-previsione">Approfondimenti</a></article>
  <aside><small>Calcolo effettivo</small><h3>Varia la temperatura e scegli la parola successiva.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="contesto" data-scene="server" data-act="Memoria">
  <article><small>ATTO 06　 /　 Memoria</small><h2>Che cosa resta <em>in vista?</em></h2><p>La finestra di contesto limita quanti token sono disponibili insieme. Una conversazione lunga può superare questo spazio.</p>
- <details class="more" id="note-contesto"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Qui, dopo quattro messaggi, esce il più vecchio. Sistemi reali possono troncare, riassumere o rifiutare input. I parametri appresi rimangono separati dalla chat. Una memoria esterna può recuperare informazioni e reinserirle nel contesto.</p>  <p>Dopo «Destinazione Roma», «Partenza lunedì», «Due persone» e «In treno», aggiungere «Rientro venerdì» fa uscire Roma. In questo esempio la destinazione non è più disponibile al passo successivo.</p></div><div class="topic">
-
-<h3>Come si costruisce un profilo personale</h3>
-<p>La <strong>profilazione</strong> è il trattamento automatizzato di dati personali per valutare aspetti di una persona, come interessi o comportamenti. Il sistema può associare tra loro diverse tracce digitali e ricavare informazioni che la persona non ha mai dichiarato.</p>
-<p>Una previsione descrive una relazione statistica e può essere errata per il singolo individuo. Se viene usata per decidere quali opportunità mostrargli, può anche condizionarne il comportamento futuro.</p>
-<h3>Che cosa cambia con l’IA?</h3>
-<p>Si crea così un circuito di retroazione. Le scelte osservate dipendono dalle opzioni che il sistema ha mostrato. Se il modello usa quelle scelte per aggiornare il profilo, può rafforzare la valutazione iniziale anche quando era incompleta.</p>
-</div>
-<div class="topic">
-<h3>I governi hanno un’IA più potente di quelle che usiamo noi?</h3>
-<p>Le informazioni pubbliche sui sistemi riservati sono limitate. Per confrontare due sistemi occorre distinguere le capacità del modello, i dati a cui accede e gli strumenti che può utilizzare.</p>
-<p>Un sistema con accesso a dati aggiornati può fare previsioni migliori in un settore specifico anche usando lo stesso modello disponibile al pubblico. Per dimostrare una superiorità generale servirebbero prove comparabili su più compiti.</p>
-
-</div>
-<div class="topic">
-<h3>Chi controlla chi ci osserva?</h3>
-<p>La sorveglianza automatizzata permette di collegare osservazioni raccolte in luoghi e momenti diversi. La possibilità di essere identificati può dissuadere le persone dal partecipare ad attività legittime. Questo effetto sulla libertà di comportamento può manifestarsi anche in assenza di sanzioni.</p>
-<p>L’articolo 17 della Costituzione ci dà il diritto di riunirci pacificamente e senza armi. Per esempio, possiamo partecipare a una manifestazione.</p>
-<p>In generale, l’AI Act vieta alla polizia di usare l’IA per riconoscere a distanza, in tempo reale, i volti delle persone nei luoghi aperti al pubblico. La legge ammette alcune eccezioni precise, come la ricerca di una persona scomparsa.</p>
-<h3>Informazione e propaganda</h3>
-<p>Un video falso può attribuire a un candidato parole mai dette. Prima di condividerlo, cerca la registrazione completa e confrontala con fonti indipendenti.</p>
-
-<div class="refs"><span>Fonti</span><a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act · art. 5</a><a href="https://www.senato.it/istituzione/la-costituzione/parte-i/titolo-i/articolo-17" target="_blank" rel="noopener">Costituzione · art. 17</a>AI Act e Costituzione italiana</div>
-</div>
-<div class="topic"><h3>Tre casi da discutere in classe</h3><a href="dispense.html">Prova il caso interattivo sugli accessi a scuola →</a>
-<p>Un audio può essere falso e un registro degli accessi può raccontare solo una parte della storia. Per ogni caso proviamo a capire quale informazione manca prima di giudicare un compagno.</p>
-<div><h4>Deepfake · Un vocale sembra autentico. Lo inoltri?</h4>
-<p>In un audio sembra che un compagno insulti un prof. Potrebbe essere un deepfake, cioè una voce imitata con l’IA. Se lo giri in classe, rischi di metterlo nei guai.</p>
-<p>Non inoltrarlo. Parlane in privato con lui. Se ci sono minacce, conserva il messaggio, chiedi aiuto a un adulto di fiducia e segnalalo alla piattaforma.</p></div>
-<div><h4>Discriminazione · Pochi accessi significano poco impegno?</h4>
-<p>Una ragazza scarica il materiale il lunedì e studia offline perché a casa la connessione va male. Per il programma della scuola si collega troppo poco. Da questo possiamo davvero dire che non studia?</p>
-<p><strong>Chi deve controllare?</strong> La scuola decide come usare la segnalazione. Prima di giudicare, il docente può parlare con la ragazza e guardare gli esercizi che ha fatto.</p></div>
-<div><h4>Sorveglianza · Rinunceresti a fare una domanda?</h4>
-<p>Immagina che ogni domanda fatta a un tutor digitale resti visibile ai docenti per cinque anni. Chiederesti ancora aiuto su un argomento che ti mette in imbarazzo? Sentirsi osservati può cambiare il modo in cui si studia.</p>
-<p><strong>Un’alternativa.</strong> Al prof potrebbe bastare sapere che dieci studenti hanno chiesto aiuto sui cicli in PHP. Può ripassare i cicli con tutta la classe senza leggere le domande di ciascuno.</p></div>
-</div>
-<div class="topic"><h3>Prima di caricare un file in un chatbot</h3>
-<p>Immagina che una formula per calcolare la media dei voti dia un errore. Per chiedere aiuto al chatbot basta copiare la formula e usare due voti inventati. Così eviti di mandare i nomi e i voti veri dei tuoi compagni.</p>
-<p>Il GDPR è il regolamento europeo che protegge i dati personali. Chi raccoglie i tuoi dati deve avere un motivo previsto dalla legge, spiegarti come li userà e prendere solo quelli che servono. Puoi chiedere di vedere i tuoi dati e di correggere gli errori.</p>
-<div class="refs"><span>Fonti</span><a target="_blank" rel="noopener" href="https://www.garanteprivacy.it/regolamentoue">GDPR · Garante Privacy</a><a target="_blank" rel="noopener" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Etica dell’IA · UNESCO</a></div>
-</div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Se un governo usa un’IA riservata per prendere decisioni su di noi, chi dovrebbe controllarla?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Qui, dopo quattro messaggi, esce il più vecchio. Sistemi reali possono troncare, riassumere o rifiutare input. I parametri appresi rimangono separati dalla chat. Una memoria esterna può recuperare informazioni e reinserirle nel contesto.</p>  <p>Dopo «Destinazione Roma», «Partenza lunedì», «Due persone» e «In treno», aggiungere «Rientro venerdì» fa uscire Roma. In questo esempio la destinazione non è più disponibile al passo successivo.</p></div><a class="more" href="dispense.html#cap-contesto">Approfondimenti</a></article>
  <aside><small>Simulazione didattica</small><h3>Aggiungi messaggi fino a superare i quattro posti.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="training" data-scene="strade" data-act="Apprendimento">
  <article><small>ATTO 07　 /　 Apprendimento</small><h2>Che cosa cambia quando <em>si impara?</em></h2><p>Durante l’addestramento, uno scarto tra previsione e obiettivo guida la modifica dei parametri. Generare una risposta di norma li lascia invariati.</p>
- <details class="more" id="note-training"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Usiamo due coppie pulite. Per x = 1 il valore atteso è 2. Il modello prevede w × x. L’errore quadratico è (w − 2)². Sottraiamo un quarto del gradiente 2(w − 2) a w. Verifichiamo poi su x = 3, con obiettivo 6. Un LLM usa molti parametri e tipicamente una perdita di entropia incrociata.</p>  <p>Partendo da zero il peso passa a 1 e poi a 1,5. L’errore scende da 4 a 1 e poi a 0,25. Su x = 3 la previsione passa da 0 a 3 e poi a 4,5. Un solo caso di prova non dimostra la capacità di generalizzare.</p></div><div class="topic">
-<h3>Come impara una macchina?</h3>
-<p>Un <strong>modello</strong> è una funzione che trasforma dati in una previsione. Per elaborare immagini, suoni o parole, il computer prima li rappresenta con numeri. Il modo in cui combina quei numeri dipende da altri valori, chiamati <strong>parametri</strong>. Sono questi i valori che cambiano durante l’addestramento.</p>
-<p>Nell’apprendimento supervisionato, per ogni dato di partenza conosciamo il risultato desiderato. Il modello fa una previsione e una funzione chiamata <strong>perdita</strong> misura quanto si discosta dal risultato atteso. L’obiettivo è ridurre la perdita media su molti dati.</p>
-<p>Da dove arriva il risultato atteso quando si addestra un chatbot? Nel testo di addestramento la parola successiva è già scritta. Il modello vede solo la parte precedente e prova a prevedere il pezzo successivo. Il testo stesso fornisce il segnale per imparare.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14539">Deep learning · 2015</a><a target="_blank" rel="noopener" href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction · 2018</a>
-</div></div>
-<div class="topic"><h3>Come si aggiornano i pesi di una rete neurale?</h3>
-<p>Una rete neurale è un modello organizzato in strati. In ogni strato, ciascuna unità moltiplica i valori in ingresso per dei parametri chiamati <strong>pesi</strong>, somma i prodotti e aggiunge un valore di base. Una funzione di attivazione trasforma il risultato prima di passarlo allo strato successivo. Le attivazioni non lineari permettono alla rete di rappresentare relazioni complesse.</p>
-<p><strong>Come si correggono i pesi?</strong> Dopo aver calcolato la perdita, un algoritmo ripercorre la rete dall’uscita verso l’ingresso. Per ogni peso calcola quanto e in quale direzione cambierebbe la perdita se quel peso variasse di poco. Questo calcolo si chiama retropropagazione.</p>
-<p>Un secondo algoritmo, l’ottimizzatore, usa queste informazioni per aggiornare i pesi a piccoli passi. La rete ripete il ciclo su gruppi di dati. Quando poi la usiamo per ottenere una risposta, di norma i pesi rimangono fissi. Questa fase si chiama <strong>inferenza</strong>.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14539">Deep learning · 2015</a>
-</div></div>
-<div class="topic"><h3>Come si verifica se ha imparato?</h3>
-<p>L’obiettivo è la <strong>generalizzazione</strong>, cioè ottenere buoni risultati anche su dati nuovi. Per misurarla si tengono separati i dati di addestramento, quelli di validazione usati per scegliere la configurazione e quelli del test finale.</p>
-<p>Se l’errore sui dati di addestramento continua a scendere mentre quello di validazione aumenta, la rete potrebbe essersi adattata troppo alle particolarità dei dati già visti. Questo fenomeno si chiama <strong>overfitting</strong>.</p>
-<p>Anche un buon punteggio medio può nascondere errori sistematici. Se alcuni gruppi sono poco rappresentati nei dati, il modello può funzionare peggio per loro. Per individuare queste distorsioni, dette anche bias, bisogna confrontare i risultati nei diversi gruppi.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2304.15004">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models · 2022</a>
-</div></div>
-<div class="topic">
-<h3>Cronologia dell’IA</h3>
-<p>All’inizio ci si chiedeva se un computer potesse sostenere una conversazione. Le tappe qui sotto mostrano come siamo arrivati ai chatbot che usiamo oggi.</p>
-<div class="timeline">
-<div><h4>1950 · Il gioco dell’imitazione</h4><p>Alan Turing propone una prova. Riusciamo a distinguere una persona da una macchina scambiando solo messaggi scritti?</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://doi.org/10.1093/mind/LIX.236.433">Computing Machinery and Intelligence · 1950</a>
-</div></div><div><h4>1956 · Dartmouth</h4><p>Al convegno di Dartmouth prende piede il termine “intelligenza artificiale”.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 1955</a>
-</div></div><div><h4>2017 · Il Transformer</h4><p>I ricercatori presentano il Transformer, un modo per costruire modelli che tengono conto di come le parole sono legate tra loro. Molti chatbot lo usano.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need · 2017</a>
-</div></div><div><h4>2022 · Come migliorare le risposte</h4><p>Le persone confrontano più risposte alla stessa domanda e indicano quelle più utili. I ricercatori usano queste scelte per migliorare il modello.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback · 2022</a>
-</div></div>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Perché misurare gli errori sui dati di addestramento non basta per capire se una rete ha imparato?</h3>
-</div>
-<div class="topic"><h3>I centri dati</h3>
-<p>Un centro dati ospita server collegati in rete. Quando inviamo un messaggio a un servizio online, il sistema assegna la richiesta a un server che ha accesso al modello. Il server elabora il testo e può inviare la risposta al nostro dispositivo mentre la genera.</p>
-<p>Le reti neurali eseguono molte moltiplicazioni e somme su grandi tabelle di numeri, le matrici. Le GPU sono processori capaci di eseguire molte di queste operazioni in parallelo. Se i parametri occupano più spazio della memoria di una GPU, il sistema può distribuirli tra più GPU che si scambiano risultati intermedi.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.iea.org/reports/energy-and-ai">Energy and AI · 2025</a><a target="_blank" rel="noopener" href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index Report 2026 · 2026</a>
-</div></div>
-<div class="topic"><h3>Imparare e rispondere</h3>
-<p>Durante l’addestramento il sistema deve conservare anche i risultati intermedi necessari per correggere i parametri. Nell’inferenza usa invece i pesi già appresi. Per accelerare la generazione può conservare in memoria le chiavi e i valori dell’attenzione calcolati per i token precedenti.</p>
-<p>Un contesto più lungo richiede in genere più memoria. Una risposta lunga richiede più passaggi consecutivi. Il consumo complessivo dipende anche dal modello, dall’efficienza dei processori, dal numero di richieste e dall’energia necessaria per raffreddare gli impianti. Per questo non esiste un consumo fisso valido per ogni domanda.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need · 2017</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models · 2022</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale · 2022</a><a target="_blank" rel="noopener" href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index Report 2026 · 2026</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Se il chatbot gira su un server, perché ci interessa quanta energia consuma?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Usiamo due coppie pulite. Per x = 1 il valore atteso è 2. Il modello prevede w × x. L’errore quadratico è (w − 2)². Sottraiamo un quarto del gradiente 2(w − 2) a w. Verifichiamo poi su x = 3, con obiettivo 6. Un LLM usa molti parametri e tipicamente una perdita di entropia incrociata.</p>  <p>Partendo da zero il peso passa a 1 e poi a 1,5. L’errore scende da 4 a 1 e poi a 0,25. Su x = 3 la previsione passa da 0 a 3 e poi a 4,5. Un solo caso di prova non dimostra la capacità di generalizzare.</p></div><a class="more" href="dispense.html#cap-training">Approfondimenti</a></article>
  <aside><small>Calcolo effettivo</small><h3>Aggiorna il peso e osserva l’errore.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="verifica" data-scene="biblioteca" data-act="Affidabilità">
  <article><small>ATTO 08　 /　 Affidabilità</small><h2>Ti fidi di <em>questa fonte?</em></h2><p>Una citazione può avere autori, titolo e data plausibili anche quando il documento non esiste. Come la controlleresti?</p>
- <details class="more" id="note-verifica"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Apri la pubblicazione, confronta titolo, autori e anno, poi cerca la frase che sostiene la tesi. Un riferimento autentico può essere usato fuori contesto. Se manca un riscontro, segnala il dubbio prima di condividere.</p>   <p>La prima versione di <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> è del 2017. Attribuirlo al solo Vaswani trascura gli altri sette autori. Il presunto Nobel per il Transformer è inventato, come si può verificare nell’<a href="https://www.nobelprize.org/all-nobel-prizes-2018/">elenco dei premi del 2018</a>.</p></div><div class="topic"><h3>Come impara e perché sbaglia</h3>
-<p>Durante il preaddestramento, il modello stima la probabilità del token successivo in molte posizioni di un testo. Più bassa è la probabilità assegnata al token che compare davvero, maggiore è la penalità. La retropropagazione permette di correggere i parametri. Una fase successiva può usare istruzioni, risposte curate e preferenze umane per migliorare il modo in cui risponde alle richieste.</p>
-<p><strong>Perché può inventare fatti?</strong> Il calcolo premia la capacità di prevedere il testo. Un’affermazione falsa può seguire perfettamente gli schemi linguistici appresi. La probabilità dei token misura quanto la frase sia attesa in quel contesto, non la probabilità che il fatto sia vero.</p>
-<p>Alcuni chatbot consultano documenti prima di rispondere. Il sistema inserisce i brani recuperati nel contesto. Per controllare una risposta bisogna comunque verificare che la fonte esista e sostenga proprio quella conclusione.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback · 2022</a><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need · 2017</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h3>
-</div>
-<div class="topic">
-<h3>Dalla risposta all’azione</h3>
-<p>Un modello linguistico genera testo. Per agire su un servizio esterno ha bisogno di un programma che interpreti la sua proposta, controlli i permessi e la esegua. Il punto critico è il passaggio dalla proposta all’esecuzione.</p>
-<p>Se un’istruzione è ambigua, il modello può completare i dettagli mancanti con una scelta plausibile ma diversa dall’intenzione dell’utente. Il rischio cresce quando l’azione è difficile da annullare o coinvolge dati di altre persone.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a><a target="_blank" rel="noopener" href="https://proceedings.mlr.press/v162/langosco22a.html">Goal Misgeneralization in Deep Reinforcement Learning · 2022</a>
-</div></div>
-<div class="topic"><h3>Come si riducono i rischi?</h3>
-<p>Il programma dovrebbe concedere solo i permessi necessari, verificare i dati richiesti e fermarsi se mancano informazioni essenziali. Prima di un’azione delicata, chi decide deve poterne leggere gli effetti e avere il tempo di rifiutare.</p>
-<p>La verifica deve includere richieste incomplete, comandi contraddittori e annullamenti. Si controlla lo stato finale del servizio, perché una conferma scritta dal modello da sola non dimostra che l’azione sia stata eseguita o bloccata.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a><a target="_blank" rel="noopener" href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026 · 2026</a><a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">Regolamento (UE) 2024/1689 · 2024</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Quale controllo metteresti prima del pulsante “Invia”?</h3>
-</div>
-<div class="topic">
-<h3>Come valutiamo le fonti</h3>
-<p>Per leggere una percentuale bisogna identificare il gruppo di riferimento, il periodo e la proprietà misurata. Una stima dell’esposizione all’IA riguarda i compiti che la tecnologia potrebbe svolgere. Per misurare i posti di lavoro persi servono invece dati sull’occupazione nel tempo e un metodo per distinguere l’effetto dell’IA da altre cause.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a target="_blank" rel="noopener" href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index Report 2026 · 2026</a>
-</div></div>
-<div class="topic">
-<h3>Bibliografia</h3>
-<p>Ogni titolo apre la fonte originale. Per ritrovare i numeri sul lavoro cerca lo studio dell’ILO del 2025. Per le regole sull’IA parti dal testo europeo dell’AI Act.</p>
-<ul class="source-list" id="source-list">
-<li id="src-turing">
-<span class="source-type">Articolo</span><h3><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener">Computing Machinery and Intelligence <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Alan Turing · Mind · 1950</p>
-<span>Accesso automatico non confermato</span>
-</li>
-<li id="src-dartmouth">
-<span class="source-type">Documento storico</span><h3><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>John McCarthy, Marvin Minsky, Nathaniel Rochester, Claude Shannon · Stanford archive · 1955</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-deep">
-<span class="source-type">Review</span><h3><a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener">Deep learning <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Yann LeCun, Yoshua Bengio, Geoffrey Hinton · Nature · 2015</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-transformer">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Ashish Vaswani et al. · NeurIPS · 2017</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-instruct">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Training language models to follow instructions with human feedback <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Long Ouyang et al. · NeurIPS · 2022</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-moe">
-<span class="source-type">Articolo</span><h3><a href="https://www.jmlr.org/papers/v23/21-0998.html" target="_blank" rel="noopener">Switch Transformers <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>William Fedus, Barret Zoph, Noam Shazeer · JMLR · 2022</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-fc">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/2304.15004" target="_blank" rel="noopener">Are Emergent Abilities of Large Language Models a Mirage? <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Rylan Schaeffer, Brando Miranda, Sanmi Koyejo · NeurIPS · 2023</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-iea">
-<span class="source-type">Rapporto istituzionale</span><h3><a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener">Energy and AI <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>International Energy Agency · IEA · 2025</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-index">
-<span class="source-type">Rapporto</span><h3><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">AI Index Report 2026 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>AI Index Steering Committee · Stanford HAI · 2026</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-ilo">
-<span class="source-type">Working paper</span><h3><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">Generative AI and Jobs: A Refined Global Index of Occupational Exposure <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Paweł Gmyrek et al. · ILO · 2025</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-nber">
-<span class="source-type">Working paper</span><h3><a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">Generative AI at Work <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Erik Brynjolfsson, Danielle Li, Lindsey Raymond · NBER · 2023</p>
-<span>Accesso automatico non confermato</span>
-</li>
-<li id="src-tasks">
-<span class="source-type">Articolo</span><h3><a href="https://www.aeaweb.org/articles?id=10.1257/jep.33.2.3" target="_blank" rel="noopener">Automation and New Tasks: How Technology Displaces and Reinstates Labor <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Daron Acemoglu, Pascual Restrepo · Journal of Economic Perspectives · 2019</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-cash">
-<span class="source-type">Working paper</span><h3><a href="https://www.nber.org/papers/w32719" target="_blank" rel="noopener">The employment effects of a guaranteed income <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Eva Vivalt et al. · NBER · 2024</p>
-<span>Accesso automatico non confermato</span>
-</li>
-<li id="src-nist">
-<span class="source-type">Framework</span><h3><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>NIST · NIST · 2023</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-safety">
-<span class="source-type">Rapporto internazionale</span><h3><a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" target="_blank" rel="noopener">International AI Safety Report 2026 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>International AI Safety Report · International AI Safety Report · 2026</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-eu">
-<span class="source-type">Fonte normativa</span><h3><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank" rel="noopener">Regolamento (UE) 2024/1689 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Parlamento europeo e Consiglio · EUR-Lex · 2024</p>
-<span>Accesso automatico non confermato</span>
-</li>
-<li id="src-goal">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://proceedings.mlr.press/v162/langosco22a.html" target="_blank" rel="noopener">Goal Misgeneralization in Deep Reinforcement Learning <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Langosco et al. · ICML · 2022</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-conscious">
-<span class="source-type">Preprint</span><h3><a href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener">Consciousness in Artificial Intelligence <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Patrick Butlin et al. · Gruppo interdisciplinare · 2023</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-chinese">
-<span class="source-type">Articolo</span><h3><a href="https://doi.org/10.1017/S0140525X00005756" target="_blank" rel="noopener">Minds, brains, and programs <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>John Searle · Behavioral and Brain Sciences · 1980</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-gdpr">
-<span class="source-type">Regolamento europeo</span><h3><a href="https://www.garanteprivacy.it/regolamentoue" target="_blank" rel="noopener">Regolamento generale sulla protezione dei dati (UE) 2016/679</a></h3>
-<p>Parlamento europeo e Consiglio · 2016 · Testo disponibile sul sito del Garante per la protezione dei dati personali</p>
-</li>
-<li id="src-unesco">
-<span class="source-type">Raccomandazione</span><h3><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics" target="_blank" rel="noopener">Recommendation on the Ethics of Artificial Intelligence <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>UNESCO · UNESCO · 2021</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-levels">
-<span class="source-type">Preprint</span><h3><a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener">Levels of AGI: Operationalizing Progress on the Path to AGI <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Meredith Ringel Morris et al. · Google DeepMind · 2023</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-<li id="src-world">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noopener">World Models <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>David Ha, Jürgen Schmidhuber · NeurIPS · 2018</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-sutton">
-<span class="source-type">Manuale</span><h3><a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">Reinforcement Learning: An Introduction <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Richard Sutton, Andrew Barto · MIT Press · 2018</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-quant">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Tim Dettmers et al. · NeurIPS · 2022</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-hope">
-<span class="source-type">Contributo a conferenza</span><h3><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Training Compute-Optimal Large Language Models <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>Jordan Hoffmann et al. · NeurIPS · 2022</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-
-<li id="src-cs">
-<span class="source-type">Linee guida curriculari</span><h3><a href="https://csed.acm.org/" target="_blank" rel="noopener">Computer Science Curricula 2023 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"></path></svg></a></h3>
-<p>ACM, IEEE Computer Society, AAAI · ACM · 2024</p>
-<span>Accesso verificato il 9 dicembre 2026</span>
-</li>
-</ul></div>
-<div class="topic">
-<h3>Glossario</h3>
-
-<dl class="terms" id="term-list">
-<div>
-<dt>AGI</dt>
-<dd>IA capace di affrontare molti compiti diversi. Non esiste un unico test per stabilire quando si raggiunge questo livello.</dd>
-</div>
-
-<div>
-<dt>Bias</dt>
-<dd>Un errore che si ripete e può dare un vantaggio o uno svantaggio allo stesso gruppo di persone.</dd>
-</div>
-
-<div>
-<dt>Deepfake</dt>
-<dd>Audio, foto o video modificato o creato con l’IA per far sembrare vero qualcosa che non è successo.</dd>
-</div>
-
-<div>
-<dt>Esposizione occupazionale</dt>
-<dd>Quanto le attività di un lavoro potrebbero cambiare grazie all’IA.</dd>
-</div>
-
-<div>
-<dt>Inferenza</dt>
-<dd>Fase in cui il modello usa quello che ha imparato per dare una risposta.</dd>
-</div>
-
-<div>
-<dt>Overfitting</dt>
-<dd>Adattamento eccessivo ai dati di addestramento che riduce la capacità di generalizzare a dati nuovi.</dd>
-</div>
-<div>
-<dt>Profilazione</dt>
-<dd>Un programma usa dati come le tue ricerche per provare a capire cosa fai o cosa ti interessa.</dd>
-</div>
-
-<div>
-<dt>Token</dt>
-<dd>Un pezzo di testo che il modello elabora, come una parola o parte di una parola.</dd>
-</div>
-
-<div>
-<dt>Attenzione</dt>
-<dd>Meccanismo che combina le informazioni dei token disponibili dando un peso diverso a ciascuno in base al contesto.</dd>
-</div>
-<div>
-<dt>Parametri</dt>
-<dd>Valori numerici che determinano come il modello trasforma gli ingressi in risultati. Vengono aggiornati durante l’addestramento.</dd>
-</div>
-<div>
-<dt>Perdita</dt>
-<dd>Numero che misura quanto la previsione si discosta dal risultato desiderato secondo il criterio scelto.</dd>
-</div>
-<div>
-<dt>Retropropagazione</dt>
-<dd>Calcolo che risale gli strati della rete per stabilire come la perdita varia al variare dei parametri.</dd>
-</div>
-<div>
-<dt>Temperatura</dt>
-<dd>Valore che regola quanto le differenze tra i punteggi dei token incidono sulle probabilità di estrazione.</dd>
-</div>
-<div>
-<dt>Vettore</dt>
-<dd>Sequenza ordinata di numeri che rappresenta informazioni usate nei calcoli della rete.</dd>
-</div>
-</dl></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Un dato sul lavoro negli Stati Uniti vale anche per l’Italia? Cosa controlleresti?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Apri la pubblicazione, confronta titolo, autori e anno, poi cerca la frase che sostiene la tesi. Un riferimento autentico può essere usato fuori contesto. Se manca un riscontro, segnala il dubbio prima di condividere.</p>   <p>La prima versione di <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> è del 2017. Attribuirlo al solo Vaswani trascura gli altri sette autori. Il presunto Nobel per il Transformer è inventato, come si può verificare nell’<a href="https://www.nobelprize.org/all-nobel-prizes-2018/">elenco dei premi del 2018</a>.</p></div><a class="more" href="dispense.html#cap-verifica">Approfondimenti</a></article>
  <aside><small>Simulazione didattica</small><h3>Quale affermazione sul Transformer è inventata?</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="persone" data-scene="citta" data-act="Cittadinanza">
  <article><small>ATTO 09　 /　 Cittadinanza</small><h2>Chi prende <em>la decisione?</em></h2><p>Delegare una mansione cambia il lavoro di chi verifica il risultato. Una decisione che riguarda diritti richiede responsabilità e possibilità di contestazione.</p>
- <details class="more" id="note-persone"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Dati storici possono riprodurre discriminazioni. Prima di usare un sistema, confronta gli errori tra gruppi, limita i dati personali e identifica chi può correggere la decisione. L’AI Act europeo distingue gli obblighi in base all’uso e al rischio. Consulta il testo ufficiale nelle fonti per le scadenze.</p>     <p>In ufficio lo smistamento automatico sposta il lavoro sulla gestione delle eccezioni. Una grafica controlla le licenze delle bozze. Un docente evita di condividere dati identificabili. Un funzionario verifica i documenti originali e indica la procedura di riesame. Vedi il <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">regolamento UE 2024/1689</a>.</p></div><div class="topic">
-<h3>Chi controlla dati e strumenti?</h3>
-<p>Un’organizzazione che adotta un sistema esterno può diventare dipendente dal fornitore. Succede quando trasferire dati, istruzioni e procedure a un altro servizio richiede di ricostruire gran parte del lavoro. Questo vincolo si chiama <em>lock-in</em>.</p>
-<p>Per mantenere la possibilità di cambiare servizio servono formati documentati, procedure di esportazione e prove di migrazione. Occorre controllare che il nuovo sistema interpreti correttamente i dati e che si possano ricostruire le decisioni già prese.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://hai.stanford.edu/ai-index/2026-ai-index-report">AI Index Report 2026 · 2026</a><a target="_blank" rel="noopener" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Recommendation on the Ethics of Artificial Intelligence · 2021</a><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a>
-</div></div>
-<div class="topic"><h3>Etica dell’IA e privacy</h3>
-<p>Un modello può ricavare informazioni personali combinando dati raccolti per scopi diversi. Chi lo adotta deve chiarire per quale finalità tratta quei dati, su quale base giuridica e con quali limiti di accesso e conservazione.</p>
-<p>La tutela riguarda anche le conclusioni ricavate dai dati. Una previsione sbagliata può incidere sulle opportunità di una persona anche se i dati di partenza sono corretti.</p>
-</div>
-<div class="topic"><h3>AI Act e Costituzione italiana</h3>
-<p>Un sistema di selezione può assegnare un punteggio a ogni candidatura. L’organizzazione sceglie una soglia oltre la quale ammettere i candidati. Alzare quella soglia riduce il numero di colloqui ma rischia di escludere più persone qualificate.</p>
-<p>Se il sistema impara dalle assunzioni passate, può riprodurre le preferenze di chi ha selezionato i candidati in precedenza. Per valutarlo bisogna verificare se i criteri misurano competenze pertinenti e confrontare gli errori tra gruppi diversi.</p>
-<h3>Come si valuta il rischio in Europa?</h3>
-<p>L’AI Act è la legge europea che stabilisce come si può usare l’IA. Le regole cambiano in base al rischio per le persone. Per esempio, a scuola in genere è vietato usare l’IA per capire dal volto di uno studente come si sente. Ci sono eccezioni per motivi medici o di sicurezza.</p>
-<p>Usare l’IA per scegliere chi chiamare a un colloquio è di solito considerato ad alto rischio. Un errore può costare a qualcuno un’occasione di lavoro. Per questo la legge prevede che si controllino i dati e che una persona possa intervenire.</p>
-<h3>Tre domande dalla Costituzione</h3>
-<div><h4>Articolo 3 · La scelta è giusta?</h4><p>L’articolo 3 parla di uguaglianza. Possiamo fare una prova con due curriculum inventati, identici tranne che per la pausa. Se cambia il risultato, chiediamoci perché.</p></div>
-<div><h4>Articoli 4 e 35 · Chi può lavorare e formarsi?</h4><p>La Costituzione riconosce il diritto al lavoro e tutela la formazione dei lavoratori. Se in azienda arriva un nuovo software, chi insegna a usarlo a chi lavora già lì?</p></div>
-<div><h4>Articolo 41 · Quali limiti ha l’impresa?</h4><p>Un’azienda è libera di organizzare il lavoro, ma deve rispettare la sicurezza, la libertà e la dignità delle persone. Se un programma ci scarta per errore, a chi possiamo chiedere di rileggere il nostro curriculum?</p></div>
-<p><strong>In classe</strong> proviamo a metterci prima nei panni di chi cerca lavoro e poi di chi assume. Come organizzeremmo un secondo controllo?</p>
-<div class="refs"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita" target="_blank" rel="noopener">AI Act · EUR-Lex</a><a href="https://www.senato.it/istituzione/la-costituzione" target="_blank" rel="noopener">Costituzione · Senato</a></div>
-</div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Cosa vorresti sapere se un programma scartasse il tuo curriculum?</h3>
-</div>
-<div class="topic">
-<h3>Un lavoro è fatto di tanti compiti</h3>
-<p>L’automazione trasferisce al sistema l’esecuzione di un compito. Nell’assistenza, invece, il sistema propone una parte del lavoro e la persona la interpreta, la modifica e decide se usarla. La stessa tecnologia può avere entrambi i ruoli a seconda di come viene organizzato il lavoro.</p>
-<p>È più semplice automatizzare un compito se gli input sono disponibili in formato digitale, il risultato è definito con precisione e gli errori si possono rilevare a un costo accettabile. Quando la verifica è difficile, il lavoro può spostarsi dalla produzione al controllo.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a target="_blank" rel="noopener" href="https://www.aeaweb.org/articles?id=10.1257/jep.33.2.3">Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019</a>
-</div></div>
-<div class="topic"><h3>Chi controlla il codice?</h3>
-<p>Il codice generato può rispettare le regole del linguaggio e produrre comunque risultati sbagliati. Chi lo integra deve definire il comportamento atteso, progettare test indipendenti e valutare le conseguenze di un errore sui dati reali.</p>
-<p>Una ricerca in un catalogo può essere eseguita senza errori ma includere libri già in prestito. Un test utile contiene sia libri che devono comparire sia libri che devono essere esclusi. In questo modo controlliamo la regola di selezione.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w31161">Generative AI at Work · 2023</a><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a>
-</div></div>
-<div class="topic"><h3>Sei professioni a confronto</h3>
-<p>Un insegnante può usare l’IA per preparare una serie di esercizi. Capire perché un alunno si blocca richiede anche di ascoltarlo e vedere come ragiona. Nelle schede abbiamo diviso i compiti di ogni mestiere in questo modo.</p>
-<p>Scegli un mestiere per vedere cosa cambia.</p>
-<div><h4>Sviluppatore software · Tecnologia</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Preparare test e commenti</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Capire cosa chiede il cliente</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Provare e correggere il codice</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Più tempo per controllare i casi difficili</dd>
-</div>
-</dl></div><div><h4>Medico · Salute</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Riordinare gli appunti</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Visitare il paziente</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Spiegare una diagnosi</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Più tempo per le visite</dd>
-</div>
-</dl></div><div><h4>Insegnante · Servizi</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Preparare esercizi</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Capire perché uno studente è in difficoltà</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Adattare una spiegazione alla classe</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Più tempo per seguire i singoli studenti</dd>
-</div>
-</dl></div><div><h4>Traduttore · Servizi</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Preparare una prima traduzione</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Cogliere una battuta o un doppio senso</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Riconoscere il tono giusto</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Più tempo per rileggere e correggere</dd>
-</div>
-</dl></div><div><h4>Giornalista · Media</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Trascrivere un’intervista</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Verificare una notizia con le fonti</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Controllare dati e citazioni</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Più tempo per le interviste</dd>
-</div>
-</dl></div><div><h4>Operatore di fabbrica · Industria</h4><dl class="terms">
-<div>
-<dt>Dove può aiutare l’IA</dt>
-<dd>Segnalare difetti visibili</dd>
-</div>
-<div>
-<dt>Dove serve una persona</dt>
-<dd>Decidere come affrontare un guasto imprevisto</dd>
-</div>
-<div>
-<dt>Cosa bisogna imparare</dt>
-<dd>Leggere i dati dei sensori</dd>
-</div>
-<div>
-<dt>Cosa potrebbe cambiare</dt>
-<dd>Meno controlli ripetitivi</dd>
-</div>
-</dl></div></div>
-<div class="topic"><h3>Quali lavori possono cambiare?</h3>
-<p>Nel 2025 l’Organizzazione internazionale del lavoro (ILO) ha studiato quanti lavoratori svolgono compiti che l’IA può fare almeno in parte. È questo il significato di “esposizione all’IA”. Per esempio, un insegnante può farsi preparare degli esercizi e continuare a seguire la classe.</p>
-<div class="exposure">
-<h4>Quota di occupazione esposta all’IA generativa</h4>
-<label>Paesi ad alto reddito · 34%<meter min="0" max="100" value="34"></meter></label>
-<label>Paesi a basso reddito · 11%<meter min="0" max="100" value="11"></meter></label>
-<p>Nei Paesi ad alto reddito, circa 34 persone su 100 svolgono un lavoro che l’IA potrebbe cambiare. Il dato non indica quante perderanno il posto.</p>
-<h4>Occupazione nella fascia di massima esposizione nel mondo</h4>
-<label>Donne · 4,7%<meter min="0" max="100" value="4.7"></meter></label>
-<label>Uomini · 2,4%<meter min="0" max="100" value="2.4"></meter></label>
-</div>
-<div class="refs"><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Fonte e metodologia · ILO, 2025</a></div>
-</div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Se l’IA fa gli esercizi più semplici, come fa un programmatore alle prime armi a fare esperienza?</h3>
-</div>
-<div class="topic">
-<h3>Produrre di più basta?</h3>
-<p>Per misurare il guadagno bisogna confrontare risultati della stessa qualità e contare tutte le ore impiegate. Al tempo di generazione si aggiungono preparazione dei dati, verifica e correzione degli errori. Se queste fasi assorbono il tempo risparmiato, la produttività resta invariata.</p>
-<p>Conta anche il collegamento tra le fasi. Se la produzione aumenta ma il controllo finale è già al limite, il lavoro si accumula in attesa di verifica. Questa fase diventa il collo di bottiglia dell’intero processo.</p>
-
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.aeaweb.org/articles?id=10.1257/jep.33.2.3">Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019</a>
-</div></div>
-<div class="topic"><h3>Chi decide come usare i soldi risparmiati?</h3>
-<p>Per capire se il costo per unità scende, si includono anche licenze, infrastrutture e formazione. Se il costo scende e il prezzo resta stabile, cresce il margine per unità. Se la concorrenza spinge i prezzi verso il basso, una parte del vantaggio passa ai clienti.</p>
-<p>I lavoratori possono ricevere una parte dei benefici sotto forma di salari più alti o riduzione dell’orario, anche attraverso la contrattazione. L’effetto sull’occupazione dipende inoltre dalla domanda. Se aumentano gli ordini, la maggiore produzione può compensare il calo delle ore necessarie per singola unità.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w32719">The employment effects of a guaranteed income · 2024</a><a target="_blank" rel="noopener" href="https://www.aeaweb.org/articles?id=10.1257/jep.33.2.3">Automation and New Tasks: How Technology Displaces and Reinstates Labor · 2019</a><a target="_blank" rel="noopener" href="https://www.iea.org/reports/energy-and-ai">Energy and AI · 2025</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Tu preferiresti uno stipendio più alto o uscire prima dal lavoro a parità di paga?</h3>
-</div>
-<div class="topic">
-<h3>Perché ci teniamo a farlo noi?</h3>
-<p>Imparare richiede di recuperare conoscenze, scegliere un metodo e confrontare le conseguenze delle proprie scelte con il risultato atteso. Leggere una soluzione già pronta può dare una sensazione di chiarezza senza allenare questi passaggi.</p>
-<p>Un modo per capire se abbiamo imparato è affrontare una variante senza assistenza. Se sappiamo spiegare perché il metodo funziona e quando va cambiato, abbiamo una prova più solida della nostra comprensione.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Recommendation on the Ethics of Artificial Intelligence · 2021</a>
-</div></div>
-<div class="topic">
-<h3>Quale parte del lavoro è nostra?</h3>
-
-<p>In un progetto assistito dall’IA distinguiamo chi definisce l’obiettivo, chi genera le proposte e chi sceglie il risultato finale. Questi contributi possono essere diversi anche quando due elaborati si somigliano.</p>
-<p>Per rendere visibile il proprio contributo è utile documentare quali parti sono state generate, quali alternative abbiamo scartato e quali verifiche abbiamo svolto. Chi presenta il lavoro deve poter giustificare le decisioni prese.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Recommendation on the Ethics of Artificial Intelligence · 2021</a>
-</div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Che cosa continueresti a fare anche se l’IA riuscisse a farlo meglio?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Dati storici possono riprodurre discriminazioni. Prima di usare un sistema, confronta gli errori tra gruppi, limita i dati personali e identifica chi può correggere la decisione. L’AI Act europeo distingue gli obblighi in base all’uso e al rischio. Consulta il testo ufficiale nelle fonti per le scadenze.</p>     <p>In ufficio lo smistamento automatico sposta il lavoro sulla gestione delle eccezioni. Una grafica controlla le licenze delle bozze. Un docente evita di condividere dati identificabili. Un funzionario verifica i documenti originali e indica la procedura di riesame. Vedi il <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">regolamento UE 2024/1689</a>.</p></div><a class="more" href="dispense.html#cap-persone">Approfondimenti</a></article>
  <aside><small>Scenario ipotetico</small><h3>Scegli un ambito e individua chi deve intervenire.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 </section>
 <section id="futuro" data-scene="foresta" data-act="Scelte">
  <article><small>ATTO 10　 /　 Scelte</small><h2>Che cosa saprai rifare <em>da solo?</em></h2><p>Prima prova, poi confronta il tuo ragionamento con il suggerimento di un chatbot. Infine cambia problema e ricomincia senza aiuti.</p>
- <details class="more" id="note-futuro"><summary>Approfondimenti</summary><div class="notes"><div class="abstract"><p>Per la classe 5Bi il valore dell’IA si vede in ciò che sappiamo fare dopo averla usata. Chi decide l’accesso agli strumenti, il consumo di risorse e i criteri di valutazione? Di fronte a una consegna diversa, sapresti ancora motivare la tua scelta?</p>    <p>Un laboratorio condiviso può ampliare l’accesso. Strumenti a pagamento possono invece accentuare i divari. Una terza strada alterna attività assistite e prove autonome, valutando anche costi e consumo di risorse.</p></div><div class="topic"><h3>Come leggere gli scenari</h3>
-<p>Uno scenario descrive una catena di cause possibili. Si parte da una condizione iniziale, si dichiara che cosa si suppone cambierà e si esaminano le conseguenze per le persone coinvolte. Per valutarlo bisogna chiedersi quale passaggio è più incerto e quali dati potrebbero smentirlo.</p>
-<p>Le date del 2030, 2035 e 2040 servono a distinguere diversi orizzonti temporali. Non indicano scadenze previste per lo sviluppo dell’IA.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://www.iea.org/reports/energy-and-ai">Energy and AI · 2025</a><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a target="_blank" rel="noopener" href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026 · 2026</a>
-</div></div>
-<div class="topic"><h3>Sei scenari futuri</h3>
-<p>Per ogni anno trovi due versioni della stessa storia. Nella prima guarda chi riceve un aiuto. Nella seconda prova a capire chi resta escluso e cosa si potrebbe cambiare.</p>
-<div><h4>2030 · Scuola</h4><h3>Scenario A</h3><p>Un tutor digitale ci propone esercizi diversi in base agli errori che facciamo. Il prof vede dove ci blocchiamo e riprende l’argomento in classe.</p><h3>Scenario B</h3><p>Il tutor è a pagamento. Chi può permetterselo fa pratica anche a casa, gli altri restano senza questo aiuto.</p></div>
-<div><h4>2035 · Lavoro</h4><h3>Scenario A</h3><p>L’IA fa risparmiare tempo su alcune attività. Le aziende usano quelle ore per insegnare ai dipendenti a usare nuovi strumenti. Così serve anche meno lavoro fuori orario.</p><h3>Scenario B</h3><p>Le aziende affidano all’IA i compiti che prima davano ai nuovi assunti. Per chi ha appena finito la scuola diventa più difficile fare esperienza.</p></div>
-<div><h4>2040 · Servizi pubblici</h4><h3>Scenario A</h3><p>Un assistente ci guida nella compilazione di un modulo online. Se abbiamo un problema, possiamo parlare con un operatore.</p><h3>Scenario B</h3><p>Gli sportelli chiudono. Chi non ha una connessione o non sa usare il servizio fatica a ottenere aiuto.</p></div>
-
-</div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Quale di questi cambiamenti ti sembra più probabile, e perché?</h3>
-</div>
-<div class="topic">
-<h3>Come raccontare un progetto</h3>
-<p>Un progetto rende visibile il metodo seguito. Conviene spiegare quale problema si voleva risolvere, quali vincoli hanno orientato le scelte e come si è misurato il risultato. Una prova convincente indica anche in quali condizioni la soluzione fallisce e che cosa resta da migliorare.</p>
-<p>Per confrontare i percorsi dopo il diploma, esaminiamo i programmi di studio, le ore di laboratorio, le possibilità di tirocinio e la preparazione richiesta in ingresso.</p>
-<div class="refs">
-<span>Fonti</span><a target="_blank" rel="noopener" href="https://csed.acm.org/">Computer Science Curricula 2023 · 2024</a><a target="_blank" rel="noopener" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">Generative AI and Jobs: A Refined Global Index of Occupational Exposure · 2025</a><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework · 2023</a>
-</div></div>
-<div class="topic">
-<h3>Confronta quattro percorsi</h3>
-<p>I percorsi differiscono per il livello del sistema su cui si interviene. L’elettronica riguarda i segnali e i componenti fisici, la programmazione definisce il comportamento del software, l’analisi dei dati misura le prestazioni e la sicurezza protegge accessi e informazioni.</p>
-<div class="table-wrap" role="region" aria-label="Percorso" tabindex="0"><table>
-<thead><tr>
-<th scope="col">Percorso</th>
-<th scope="col">Da cosa si parte</th>
-<th scope="col">Cosa impari</th>
-<th scope="col">Possibili lavori</th>
-<th scope="col">Dove aiuta l’IA</th>
-</tr></thead>
-<tbody>
-<tr>
-<th scope="row">Informatica</th>
-<td>Algoritmi e linguaggi</td>
-<td>Trovare errori nel codice</td>
-<td>Programmatore</td>
-<td>Scrivere test</td>
-</tr>
-
-<tr>
-<th scope="row">Sicurezza informatica</th>
-<td>Reti e sistemi</td>
-<td>Proteggere i dati</td>
-<td>Tecnico della sicurezza informatica</td>
-<td>Ordinare le segnalazioni</td>
-</tr>
-<tr>
-<th scope="row">Analisi dei dati</th>
-<td>Statistica e dati</td>
-<td>Leggere i risultati</td>
-<td>Analista di dati</td>
-<td>Preparare grafici</td>
-</tr>
-<tr>
-<th scope="row">Robotica</th>
-<td>Sensori e motori</td>
-<td>Programmare i movimenti</td>
-<td>Tecnico di robotica</td>
-<td>Simulare un percorso</td>
-</tr>
-
-</tbody>
-</table></div></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Quale progetto porteresti al tuo primo colloquio? Come lo presenteresti?</h3>
-</div>
-<div class="topic">
-
-<h3>Il nostro punto di vista</h3>
-<p>Per noi il valore dell’IA a scuola dipende da ciò che sappiamo fare dopo averla usata. Una spiegazione è utile se ci permette di individuare un errore, ricostruire il ragionamento e applicarlo a un problema diverso.</p>
-<p>Per questo preferiamo distinguere il primo tentativo, il confronto con il suggerimento del chatbot e la verifica autonoma. Se saltiamo il primo passaggio, diventa difficile capire che cosa ci mancava.</p>
-<p>La domanda che ci poniamo alla fine è se riusciamo ancora a motivare le nostre scelte quando cambia la consegna.</p>
-</div>
-<div class="topic">
-<h3>Le difficoltà dello sviluppo</h3>
-<h3>Il sito funzionava sul computer, ma online dava errore 404</h3>
-<p>Sul nostro PC il sito si apriva. Su GitHub Pages usciva “404”, cioè “pagina non trovata”. Abbiamo controllato le impostazioni e scoperto che, con il nostro piano, dovevamo rendere pubblici i file del progetto. Dopo la modifica il sito si è aperto anche online.</p>
-<h3>La modalità chiara lasciava le immagini al buio</h3>
-<p>Con il tema chiaro le immagini restavano scure. Lo sfondo faceva parte delle immagini. Per questo abbiamo preparato due versioni della sfera e cambiato i colori dei disegni.</p>
-</div>
-<div class="topic">
-<h3>Come abbiamo usato l’IA</h3>
-<p>Noi abbiamo scelto le funzioni del sito, segnalato i problemi con le immagini e raccontato cosa pensiamo dell’IA a scuola.</p>
-<p>ChatGPT e Codex ci hanno aiutato a scrivere testi e codice, provare il sito e pubblicarlo. Abbiamo spiegato come la pensiamo sull’IA a scuola e ci siamo fatti aiutare a mettere in ordine le nostre idee. Per le due immagini della sfera abbiamo usato ImageGen.</p>
-<p>Chi vuole controllare i dati può partire dalla bibliografia. Per vedere come è cambiato il sito, si può consultare la <a href="https://github.com/Varisco07/LLM-Ed_Civica/commits/main/" target="_blank" rel="noopener">cronologia delle modifiche</a>.</p>
-</div>
-<div class="topic"><h3>Domande per il dibattito</h3>
-<p>Pensiamo all’ultimo esercizio in cui ci siamo fatti aiutare. Proviamo a raccontare alla classe dove ci siamo bloccati e quale passaggio adesso sapremmo rifare da soli.</p>
-
-<ul>
-<li>Quando chiedi aiuto a un chatbot, preferisci un indizio o la soluzione completa? Perché?</li>
-
-<li>Se un programma fa risparmiare due ore di lavoro al giorno, chi decide come usarle?</li>
-</ul></div>
-<div class="topic"><small>Per il dibattito</small>
-<h3>Se domani il prof ti chiedesse di rifare lo stesso esercizio senza IA, da dove partiresti?</h3>
-</div>
-</div></details></article>
+ <div class="brief"><p>Per la classe 5Bi il valore dell’IA si vede in ciò che sappiamo fare dopo averla usata. Chi decide l’accesso agli strumenti, il consumo di risorse e i criteri di valutazione? Di fronte a una consegna diversa, sapresti ancora motivare la tua scelta?</p>    <p>Un laboratorio condiviso può ampliare l’accesso. Strumenti a pagamento possono invece accentuare i divari. Una terza strada alterna attività assistite e prove autonome, valutando anche costi e consumo di risorse.</p></div><a class="more" href="dispense.html#cap-futuro">Approfondimenti</a></article>
  <aside><small>Scenario ipotetico</small><h3>Esplora tre futuri possibili per una scuola.</h3><div class="lab"></div><button class="reset js"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Ripristina</button></aside>
 <footer class="authors">Nicolò Varisco e Manuel Greco · Classe 5ª Bi</footer></section></main>
 <footer class="js controls">
@@ -876,11 +110,8 @@
 <a href="#persone"><small>09</small>Cittadinanza<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
 <a href="#futuro"><small>10</small>Scelte<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
 </div>
- <div class="resources"><a href="dispense.html">IA ed etica →</a><a href="ia.html">IA e LLM →</a><button type="button" class="open-notes">Approfondimenti</button></div>
+ <div class="resources"><a href="etica.html">IA ed etica →</a><a href="ia.html">IA e LLM →</a><a class="more" href="dispense.html">Approfondimenti</a></div>
  <div class="settings"><label>Grafica <select id="quality"><option value="Cinematic">Cinema</option><option value="Balanced" selected>Bilanciata</option><option value="Lightweight">Leggera</option></select></label>
  <button id="director">Apri regia <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></button></div></div>
  </div>
-</dialog><dialog id="notes" aria-label="Approfondimenti">
-<div class="note-head"><select aria-label="Argomento"></select><form method="dialog"><button aria-label="Chiudi approfondimenti">×</button></form></div>
-<div class="note-body" tabindex="0"></div>
 </dialog></body></html>

@@ -2,7 +2,6 @@ const $ = selector => document.querySelector(selector);
 const scenes = [...document.querySelectorAll('section[data-act]')];
 const body = document.body;
 const menu = $('dialog[aria-label="Indice"]');
-const notesDialog = $('#notes');
 let current = 0, mode = 'explore', saved = 0;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = motion.matches;
@@ -37,7 +36,7 @@ function updatePanel(){
  if(!panel||panel.closed)return;
  const doc=panel.document;
  doc.querySelector('h1').textContent=scenes[current].dataset.act;
- doc.querySelector('p').textContent=scenes[current].querySelector('details p')?.textContent||'Chiedi alla classe di completare una frase.';
+ doc.querySelector('p').textContent=scenes[current].querySelector('.brief p')?.textContent||'Chiedi alla classe di completare una frase.';
  doc.querySelector('h2').textContent='Poi · '+(scenes[current+1]?.querySelector('h2').textContent||'Fine');
  doc.querySelector('select').selectedIndex=current;
 }
@@ -68,9 +67,9 @@ function go(i,push=true){
 function fromLocation(){
  const note=location.hash.startsWith('#note-');
  const i=scenes.findIndex(s=>(note?'#note-':'#')+s.id===location.hash);
- if(notesDialog.open)notesDialog.close();
+ if(note&&i>0)return location.replace("dispense.html#cap-"+scenes[i].id);
  go(Math.max(i,0),false);
- if(note&&i>0)openNotes(i);
+
 }
 window.onpopstate=fromLocation;
 document.addEventListener('click',event=>{
@@ -86,6 +85,7 @@ document.addEventListener('click',event=>{
  if(i>=0){scenes[i].tabIndex=-1;scenes[i].focus({preventScroll:true})}
 });
 $('#menu').onclick=$('#status').onclick=()=>{
+ menu.querySelector('.more').href='dispense.html'+(current?'#cap-'+scenes[current].id:'');
  menu.showModal();
  preview(current);
  entries[current].scrollIntoView({block:'nearest'});
@@ -116,7 +116,6 @@ function changeMode(next){
  body.classList.toggle('reading',mode==='read');
  body.classList.remove('black');
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',mode===b.id);
- document.querySelectorAll('main details').forEach(el=>el.open=mode==='read');
  if(mode==='show')document.documentElement.requestFullscreen?.().catch(()=>{});
  else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  applyMotion();
@@ -130,7 +129,7 @@ document.onfullscreenchange=()=>{
  if(!document.fullscreenElement&&mode==='show')changeMode('explore');
 };
 document.onkeydown=e=>{
- if(notesDialog.open||menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){
   if(body.classList.contains('black'))body.classList.remove('black');
   else if(mode!=='explore')changeMode('explore');
@@ -289,7 +288,7 @@ function track(now=performance.now()){
  lastTime=now;
  opening(bounds,still,elapsed);
 
- if(!still&&current<2&&!figure.hidden&&!menu.open&&!notesDialog.open&&canvas.getBoundingClientRect().bottom>0)requestFrame();
+ if(!still&&current<2&&!figure.hidden&&!menu.open&&canvas.getBoundingClientRect().bottom>0)requestFrame();
 }
 canvas.onpointermove=e=>canvas.style.cursor=model?.hit(e)!==undefined?'pointer':'default';
 canvas.onclick=e=>{
@@ -301,7 +300,7 @@ canvas.onclick=e=>{
 addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse')return;
  pointer=e.clientX/innerWidth-.5;
- if(current>1&&!body.classList.contains('still')&&!menu.open&&!notesDialog.open){
+ if(current>1&&!body.classList.contains('still')&&!menu.open){
   const world=$('#world');
   world.style.setProperty('--camera-x',(-pointer*1.6)+'vw');
   world.style.setProperty('--camera-y',(.5-e.clientY/innerHeight)*1.6+'vh');
@@ -349,58 +348,8 @@ $('#director').onclick=()=>{
  },500);
  updatePanel();
 };
-const picker=$('#notes select');
-const reader=$('.note-body');
-const topics=['Modello, AGI e ASI','Token e linguaggio','Significato e coscienza','Contesto e ragionamento','Generazione del testo','Memoria e privacy','Addestramento ed energia','Sicurezza, fonti e glossario','Diritti, lavoro ed economia','Futuro e conclusioni'];
-function openNotes(i){
- if(menu.open)menu.close();
- const scene=scenes[i];
- picker.value=String(i);
- const title=scene.querySelector('h2').cloneNode(true);
- const content=scene.querySelector('.notes').cloneNode(true);
- content.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
- reader.replaceChildren(title,content);
- const headings=content.querySelectorAll(".topic > h3");
- if(headings.length>4){
-  const jump=document.createElement("select");
-  jump.setAttribute("aria-label","Vai a una sezione");
-  jump.add(new Option("Vai a una sezione…",""));
-  headings.forEach((h,n)=>jump.add(new Option(h.textContent,n)));
-  jump.onchange=()=>{
-   if(!jump.value)return;
-   const heading=headings[jump.value];
-   heading.tabIndex=-1;
-   heading.focus({preventScroll:true});
-   heading.scrollIntoView({block:"start"});
-   jump.selectedIndex=0;
-  };
-  content.querySelector(".abstract").after(jump);
- }
- if(!notesDialog.open)notesDialog.showModal();
- reader.scrollTop=0;
-}
-picker.onchange=()=>openNotes(Number(picker.value));
-notesDialog.onclose=()=>{
- if(notesDialog.open)return;
- reader.replaceChildren();
- if(location.hash.startsWith('#note-'))history.replaceState(null,'','#'+scenes[current].id);
- requestFrame();
-};
-notesDialog.onclick=e=>{
- if(e.clientX<notesDialog.getBoundingClientRect().left&&e.target===notesDialog)notesDialog.close();
-};
-document.querySelectorAll('.open-notes').forEach(button=>{
- button.onclick=()=>openNotes(current||1);
-});
-for(const [i,section] of scenes.entries()){
- if(!i)continue;
- picker.add(new Option(format(i)+'  /  '+topics[i-1],i));
- section.querySelector('summary').onclick=e=>{
-  if(mode==='read')return;
-  e.preventDefault();
-  openNotes(i);
- };
- try{setupLab(section)}catch{section.querySelector('aside').hidden=true;section.querySelector('details').open=true}
+for(const section of scenes.slice(1)){
+ try{setupLab(section)}catch{section.querySelector('aside').hidden=true;section.querySelector('.brief').style.display='block'}
 }
 body.classList.add('live');
 applyMotion();
