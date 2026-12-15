@@ -30,10 +30,11 @@ jobs:
           node --check assets/js/viaggio.js
           node --check assets/js/lab.js
           node --check assets/js/modello.js
+          node --check assets/js/ambiente.js
           node --check assets/js/indice.js
           node --check assets/js/strumenti.js
 
-          for pagina in index.html atlante.html 404.html pages/*.html; do
+          for pagina in index.html dispense.html atlante.html 404.html pages/*.html; do
             grep -q '<title>' "$pagina"
             grep -q '<main' "$pagina"
             grep -q '<footer' "$pagina"

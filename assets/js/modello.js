@@ -101,7 +101,8 @@ function buildModel(canvas) {
   if(spread<.8)particles(time,false,1-spread);
   const lift=spread*11;
   for(let i=6;i>=0;i--){
-   const angle=turn+(i-3)*spread*.045;
+   // Fourfold symmetry keeps the two front faces visible through any rotation.
+   const angle=((turn+(i-3)*spread*.045)%(Math.PI/2)+Math.PI/2)%(Math.PI/2);
    const z=(i-3)*(60+spread*61);
    const selected=active===i;
    const depth=selected?1:0;

@@ -14,3 +14,17 @@
 
 
 Il codice e i testi sono stati prodotti per la consegna. L’archivio non attribuisce una licenza open source al progetto in assenza di una scelta esplicita del titolare.
+
+## Fotografie del percorso immersivo
+
+Immagini distribuite secondo la [licenza Unsplash](https://unsplash.com/license), salvate localmente in WebP.
+
+- [silicio](https://images.unsplash.com/photo-1550751827-4bd374c3f58b)
+- [vette](https://images.unsplash.com/photo-1519681393784-d120267933ba)
+- [orbita](https://images.unsplash.com/photo-1451187580459-43490279c0fa)
+- [stelle](https://images.unsplash.com/photo-1475274047050-1d0c0975c63e)
+- [server](https://images.unsplash.com/photo-1558494949-ef010cbdcc31)
+- [strade](https://images.unsplash.com/photo-1511818966892-d7d671e672a2)
+- [biblioteca](https://images.unsplash.com/photo-1481627834876-b7833e8f5570)
+- [citta](https://images.unsplash.com/photo-1519501025264-65ba15a82390)
+- [foresta](https://images.unsplash.com/photo-1511497584788-876760111969)

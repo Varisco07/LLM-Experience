@@ -118,12 +118,12 @@
 /* Atlante e lettura dei capitoli */
 .brand img{width:1.55em;height:auto}
 .chiaro .brand img{filter:brightness(.08)}
-.location-0{--place:url(../images/viaggio/0.webp)}
-.location-1{--place:url(../images/viaggio/1.webp)}
-.location-2{--place:url(../images/viaggio/2.webp)}
-.location-3{--place:url(../images/viaggio/3.webp)}
-.location-4{--place:url(../images/viaggio/4.webp)}
-.location-5{--place:url(../images/viaggio/5.webp)}
+.location-0{--place:url(../images/viaggio/vette.webp)}
+.location-1{--place:url(../images/viaggio/silicio.webp)}
+.location-2{--place:url(../images/viaggio/server.webp)}
+.location-3{--place:url(../images/viaggio/citta.webp)}
+.location-4{--place:url(../images/viaggio/biblioteca.webp)}
+.location-5{--place:url(../images/viaggio/foresta.webp)}
 :root:not(.chiaro) .chapter-hero{background:linear-gradient(90deg,#06090df5,#070b10bc 66%,#070b1066),var(--place) center/cover}
 :root:not(.chiaro) .chapter-head p:not(.eyebrow){color:#e6e7ea}
 .chapter-head .chapter-art{border-radius:0}
