@@ -92,25 +92,39 @@ function advance(delta){
 }
 $('#next').onclick=()=>advance(1);
 $('#prev').onclick=()=>advance(-1);
+const showButton=$('#show');
+const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function changeMode(next){
- const leaving=mode==='show'&&next!=='show';
- if(mode!=='show'&&next==='show')saved=current;
+ const presenting=next==='show';
+ if(presenting)saved=current;
  mode=next;
- body.classList.toggle('present',mode==='show');
-
+ body.classList.toggle('present',presenting);
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',mode===b.id);
- if(mode==='show')document.documentElement.requestFullscreen?.().catch(()=>{});
- else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- applyMotion();
- go(leaving?saved:current);
- if(mode==='show')document.activeElement.blur();
+ showButton.querySelector('span').textContent=presenting?'Esci':'Presentazione';
+ showButton.setAttribute('aria-label',presenting?'Esci dalla presentazione':'Presentazione');
+ // The first click should show a slide even without the Fullscreen API.
+ go(presenting?Math.max(1,current):saved);
+ showButton.blur();
+ try{
+  if(presenting){
+   const root=document.documentElement;
+   const enter=root.requestFullscreen||root.webkitRequestFullscreen;
+   enter?.call(root)?.catch?.(()=>{});
+  }else if(fullscreenElement()){
+   const exit=document.exitFullscreen||document.webkitExitFullscreen;
+   exit?.call(document)?.catch?.(()=>{});
+  }
+ }catch{
+  // Keep the in-page presentation on browsers that reject fullscreen.
+ }
 }
-for(const button of document.querySelectorAll('nav button')){
- button.onclick=()=>changeMode(button.id===mode?'explore':button.id);
+showButton.onclick=()=>changeMode(mode==='show'?'explore':'show');
+$('#explore').onclick=()=>{if(mode==='show')changeMode('explore')};
+function fullscreenChanged(){
+ if(!fullscreenElement()&&mode==='show')changeMode('explore');
 }
-document.onfullscreenchange=()=>{
- if(!document.fullscreenElement&&mode==='show')changeMode('explore');
-};
+document.addEventListener('fullscreenchange',fullscreenChanged);
+document.addEventListener('webkitfullscreenchange',fullscreenChanged);
 document.onkeydown=e=>{
  if(menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){
@@ -173,7 +187,7 @@ grip.onclick=e=>{if(e.detail===0)rotate(.4,0)};
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>x*x*(3-2*x);
 const mix=(x,y,n)=>x+(y-x)*n;
-let frame=0,lastTime=0,pointer=0,elapsed=0;
+let frame=0,lastTime=0,pointer=0,elapsed=0,lastLayerChange=-Infinity;
 function requestFrame(){
  if(!frame&&!document.hidden)frame=requestAnimationFrame(track);
 }
@@ -182,6 +196,7 @@ function opening(bounds,still,time){
  const height=innerHeight,width=innerWidth;
  const first=bounds[0],solo=mode==='show';
  const inside=solo?current<2:end.bottom>0;
+ const target=inside&&model?dock.getBoundingClientRect():null;
  figure.hidden=!model||!inside;
  if(!inside)return;
  const small=width<=900&&!(width>height&&height<=540);
@@ -203,7 +218,6 @@ function opening(bounds,still,time){
  lake.style.transform='scale('+(1+focus*.85+scroll*.36)+')';
  mist.style.opacity=focus;
  if(!model)return;
- const target=dock.getBoundingClientRect();
  const heroSize=(small?Math.min(width*1.06,height*(height<720?.39:.46)):Math.min(width*.5,height*.88))*(1-expansion*.18);
  const centerHeight=small?(height<720?.247:.258):.47;
  const dockSize=Math.min(target.width*1.18,target.height);
@@ -236,7 +250,10 @@ function opening(bounds,still,time){
  figure.style.transform='translate3d('+(x-size/2)+'px,'+(cy-size/2)+'px,0)';
  figure.style.opacity=1-ease(clamp((exit-.18)*3.2));
  figure.classList.toggle('pick',progress>.96&&exit<.12);
- const ratio=Math.min(1.4,920/size);
+ // Keep the backing store stable while the model moves between scenes.
+ const pixels=Math.min(920,Math.round((small?width:Math.min(width*.5,height*.88))*1.4));
+ if(!size)return;
+ const ratio=pixels/size;
  model.draw({size,ratio,still,turn:yaw*(1-spread)+.64+Math.sin(t*.51)*.12+p*.16+.25*spread+exit*.32,
   elevation:Math.max(.05,.34+pitch*(1-spread)+.05*Math.sin(t*.7)-.16*opened),roll:-.24*(1-spread)*(1-expansion*.9)+.028*Math.sin(t*.52),guide,
   spread:opened*(1-ease(clamp(exit*2.9))),active:spread>.88?Number(scenes[1].dataset.phase):-1,
@@ -256,7 +273,9 @@ function track(now=performance.now()){
  lastTime=now;
  opening(bounds,still,elapsed);
 
- if(!still&&current<2&&!figure.hidden&&!menu.open&&canvas.getBoundingClientRect().bottom>0)requestFrame();
+ // Once the model is docked, only draw again on input or scroll.
+ if(!still&&!figure.hidden&&!menu.open&&current<2&&
+    (current===0||bounds[1].top>0||now-lastLayerChange<450))requestFrame();
 }
 canvas.onpointermove=e=>canvas.style.cursor=model?.hit(e)!==undefined?'pointer':'default';
 canvas.onclick=e=>{
@@ -275,7 +294,7 @@ addEventListener('pointermove',e=>{
  }
 },{passive:true});
 menu.addEventListener('close',requestFrame);
-scenes[1].addEventListener('layerchange',requestFrame);
+scenes[1].addEventListener('layerchange',()=>{lastLayerChange=performance.now();requestFrame()});
 $('.stages').addEventListener('click',()=>{
  if(innerWidth>900)return;
  const out=scenes[1].querySelector('output');

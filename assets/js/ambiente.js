@@ -11,10 +11,18 @@ function environment(sections) {
   return image;
  });
  const words=['','','Token','Embedding','Attention','Previsione','Contesto','Addestramento','Verifica','Responsabilità','Futuro'];
+ const opening=document.querySelector('.opening');
+ let meshVisible=false;
  function mesh(progress,strength,x){
   if(!context)return;
+  if(strength<.01){
+   if(meshVisible)context.clearRect(0,0,innerWidth,innerHeight);
+   meshVisible=false;
+   return;
+  }
+  meshVisible=true;
   const width=innerWidth,height=innerHeight;
-  const factor=Math.min(devicePixelRatio,1.5,2200/width);
+  const factor=Math.min(devicePixelRatio,1.25,1500/width);
   if(canvas.width!==Math.round(width*factor)||canvas.height!==Math.round(height*factor)){
    canvas.width=Math.round(width*factor);
    canvas.height=Math.round(height*factor);
@@ -22,9 +30,9 @@ function environment(sections) {
   const g=context;
   g.setTransform(factor,0,0,factor,0,0);
   g.clearRect(0,0,width,height);
-  if(strength<.01)return;
+
   const {sin,cos,PI}=Math;
-  const columns=width<700?32:60,rows=22;
+  const columns=width<700?24:46,rows=17;
   const phase=progress*PI;
   const tunnel=(1+cos(phase*1.35))/2;
   const radius=Math.max(width,height)*.58;
@@ -64,7 +72,7 @@ function environment(sections) {
   const index=Math.max(2,Math.ceil(position));
   const mix=position-Math.floor(position);
   const transition=still?0:Math.pow(Math.sin(Math.PI*mix),3);
-  world.hidden=position<1;
+  if(world.hidden!==(position<1))world.hidden=position<1;
   for(let i=2;i<sections.length;i++){
    const area=bounds[i],img=photos[i],section=sections[i];
    const offset=i-position;
@@ -76,10 +84,10 @@ function environment(sections) {
    if(!img.hasAttribute('src')&&(Math.abs(offset)<2.1||current===i))
     img.src='assets/images/viaggio/'+section.dataset.scene+'.webp';
    if(Math.abs(offset)>=1){
-    img.hidden=true;
+    if(!img.hidden)img.hidden=true;
     continue;
    }
-   img.hidden=false;
+   if(img.hidden)img.hidden=false;
    const distance=Math.abs(offset);
    img.style.opacity=offset<=0||i===2?1:1-distance;
    img.style.transform=still?'none':'translateX('+offset*(i%2?3:-3)+'%) scale('+(1+distance*.115)+')';
@@ -88,9 +96,12 @@ function environment(sections) {
    section.style.pointerEvents=visibility<.2?'none':'';
    section.style.setProperty('--lift',still?'0px':(-offset*h*.56)+'px');
   }
-  const opening=document.querySelector('.opening');
   opening.style.opacity=position<2&&!still?Math.max(0,Math.min(1,(1.48-position)*3)):1;
-  if(position<1||position>=sections.length)return;
+  if(position<=1||position>=sections.length){
+   title.style.opacity=0;
+   mesh(0,0,0);
+   return;
+  }
   if(title.dataset.index!==String(index)){
    title.dataset.index=index;
    title.querySelector('small').textContent='ATTO '+String(index).padStart(2,'0');

@@ -4,7 +4,7 @@
 
 [Home](index.html) contiene il modello interattivo e i dieci atti. [Etica](etica.html) raccoglie i temi di educazione civica e la domanda per il dibattito.
 
-**Presentazione** avvia la proiezione dalla scena corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esplora riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento.
+**Presentazione** apre il primo atto dalla copertina oppure avvia la proiezione dall’atto corrente. Frecce destra e sinistra, spazio o pulsanti in basso controllano il passaggio. Nei campi di testo le frecce rimangono disponibili. Esc o Esci riportano al punto di partenza. Se il browser nega lo schermo intero resta la vista a scena singola. Sui proiettori piccoli puoi scorrere in verticale. Ripristina riavvia la prova. Il comando di pausa ferma il movimento.
 
 ## Come esplorare il modello
 

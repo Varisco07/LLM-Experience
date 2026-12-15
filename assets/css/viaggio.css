@@ -152,7 +152,11 @@ details a{display:inline-block;text-decoration:underline;padding:8px 8px 8px 0}
 #token .lab div div button{margin:2px;padding:8px;color:#101218}
 #verifica .lab button{text-align:left}
 body:has(dialog[open]){overflow:hidden}
-:is(.reading,.present,.still) .passage,body:not(.live) :is(.passage,aside,.dock,.photo,figure),.reading :is(figure,aside,.dock,.photo,.landscape),.present section:not(.current){display:none}
+:is(.reading,.present,.still) .passage,body:not(.live) :is(.passage,aside,.dock,.photo,figure),.reading :is(figure,aside,.dock,.photo,.landscape){display:none}
+.present main section:not(.current){display:none!important}
+.present #show{color:var(--blue)}
+.present #show:before{content:'×';font-size:1.45em;line-height:1}
+.present #status span{color:var(--blue)}
 .reading .opening{background:none}
 .reading section,body:not(.live) section:not(#origine){display:block;min-height:auto;max-width:900px;margin:auto;background:var(--paper)!important;color:var(--ink)!important;--blue:#2449c7!important;padding:110px 5%}
 .reading p,body:not(.live) section p{max-width:68ch}
@@ -516,7 +520,7 @@ section[data-scene] .lab button:not([aria-pressed=true],.bar),section[data-scene
 .live:not(.reading) #futuro{align-content:center}
 .authors{position:absolute;bottom:calc(var(--bar) + 1.3em);left:var(--pad);right:var(--pad);padding-top:1.1em;border-top:var(--rule);font-size:var(--ui)}
 #futuro{padding-bottom:calc(var(--bar) + 6em)}
-#grip{position:fixed;transform:translate(-50%,-50%);z-index:3;cursor:grab;touch-action:none;border:none;border-radius:22%;user-select:none}
+#grip{position:fixed;transform:translate(-50%,-50%);z-index:3;cursor:grab;touch-action:pan-y pinch-zoom;border:none;border-radius:22%;user-select:none}
 #grip:active{cursor:grabbing}
 .gesture{position:fixed;left:71.6%;transform:translateX(-50%);top:calc(80svh + 3.8em);font:var(--mono);letter-spacing:.085em;text-transform:uppercase;opacity:.84;white-space:nowrap;pointer-events:none}
 body:not(.home) .gesture,body:not(.live) .gesture{display:none}
@@ -554,8 +558,6 @@ section[data-scene] .lab button{ text-shadow:none }
 @media(pointer:fine){
  body:not(.still,.present) #world img{translate:var(--camera-x,0) var(--camera-y,0);scale:1.021;transition:translate .65s ease-out}
 }
-html:has(body.live:not(.still,.present)) {scroll-snap-type:y proximity}
-.live:not(.still,.present) main section{scroll-snap-align:start}
 body:not(.home) .gesture{display:none}
 @media(min-width:901px){
  #training .lab svg{background:#0208114d}
@@ -568,4 +570,12 @@ body:not(.live) .brief{display:block}
 @media(max-width:700px){
  .basics{font-size:13px;padding:.55em .9em}
  .actions .cta{font-size:13px;gap:.65em;padding-inline:1.05em}
+}
+
+body.present header #show span{font-size:var(--ui)}
+body.present header #show svg{display:none}
+body.present header #explore{display:none}
+@media(pointer:coarse){
+ #show{min-height:44px}
+ #grip{touch-action:pan-y}
 }
