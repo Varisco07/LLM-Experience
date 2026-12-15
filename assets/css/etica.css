@@ -1,0 +1,32 @@
+body{background:#07101b}
+body.home header{background:linear-gradient(#040b13ed,transparent)}
+.case,.discussion{padding:calc(var(--bar) + 2rem) var(--pad);min-height:100svh}
+.case{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:7vw;background:linear-gradient(90deg,#010c19c9,#04112255 48%,#010915e8),linear-gradient(transparent,#07101b),url(../images/viaggio/citta.webp) center/cover}
+small{color:var(--amber);margin-bottom:2em}
+h1{font-size:min(10.2vw,17svh);margin-bottom:.28em}
+fieldset{min-width:0;border:0;padding:0;margin:0}
+legend,h3{font-size:clamp(25px,2.4vw,48px);letter-spacing:-.045em;font-weight:500;line-height:1.16;padding:0;margin:0 0 .85em}
+details{border-top:1px solid #fff5}
+summary{display:flex;font-size:clamp(16px,1.35vw,25px);padding:1.12em 0;color:var(--paper);font-weight:500}
+summary:before{flex:none;color:var(--amber);font-size:1.1em}
+details[open] summary{color:var(--amber)}
+details p{max-width:60ch;margin:0 0 1.25em}
+.cta{width:fit-content;margin-top:1.8em}
+.discussion{background:linear-gradient(90deg,#07101b 5%,#07101bcd 56%,#07101b66),linear-gradient(#07101b,transparent 36%,#07101b),url(../images/viaggio/server.webp) center/cover}
+.discussion p{max-width:58ch}
+.discussion em{color:#ffca9d}
+h3{margin:1.6em 0 .6em}
+.links{display:flex;flex-wrap:wrap;gap:1em 2em;color:var(--amber);margin-block:2.5rem}
+.links a:hover{text-decoration:underline}
+#consegna{scroll-margin-top:var(--bar);max-width:850px}
+footer{padding:2rem var(--pad);font:var(--mono)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:850px){
+ .case{grid-template-columns:1fr;gap:1.3em;background-image:linear-gradient(#020a1577,#07101b 90%),url(../images/viaggio/citta.webp)}
+ .case,.discussion{padding:var(--bar) var(--pad)}
+ h1{font-size:clamp(70px,19vw,108px)}
+ .case small{margin:1em 0 1.6em;letter-spacing:.07em}
+ .discussion h2{font-size:clamp(45px,11vw,70px)}
+ .discussion{background-image:linear-gradient(#07101bd9,#07101bf2),url(../images/viaggio/server.webp)}
+ header{font-size:13px}
+}
