@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come impara l’IA? | LLM ed Educazione Civica</title>
+<meta name="description" content="L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fondamenti dell’intelligenza artificiale | LLM ed Educazione Civica">
+<meta property="og:description" content="L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+<link rel="stylesheet" href="../assets/css/strumenti.css">
+<script defer src="../assets/js/indice.js"></script>
+<script defer src="../assets/js/strumenti.js"></script>
+<link rel="stylesheet" href="../assets/css/atlante.css">
+</head>
+<body class="chapter location-2">
+<a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
+ <a class="brand" href="../index.html" aria-label="LLM ed Educazione Civica, homepage"><img width="34" height="34" src="../assets/images/strati.svg" alt=""><span>LLM<span class="brand-light"> Ed. Civica</span></span></a>
+ <nav class="primary" aria-label="Navigazione principale"><a href="../index.html">Home</a><a href="../atlante.html#esplora" aria-current="page">Capitoli</a><a href="../pages/etica.html">Etica</a><a href="../pages/fonti.html">Fonti</a></nav>
+
+ </div></header>
+ 
+ <main id="main" tabindex="-1"><section class="chapter-hero"><div class="shell">
+ <nav class="crumb" aria-label="Percorso"><a class="backlink" href="../index.html#training">← Torna al viaggio</a><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../atlante.html#esplora">Comprendere</a><span aria-hidden="true">/</span><span aria-current="page">Come impara l’IA?</span></nav>
+ <div class="chapter-head">
+<div>
+<p class="eyebrow">Capitolo 02 / 17</p>
+<h1>Come impara l’IA?</h1>
+<p>L’intelligenza artificiale comprende sistemi capaci di riconoscere schemi, fare previsioni o generare contenuti. Nell’apprendimento automatico il computer modifica un modello matematico usando i dati. Che cosa cambia, concretamente, quando impara?</p>
+</div>
+<img class="chapter-art" src="../assets/images/neural.svg" alt="Rete di nodi e connessioni" width="640" height="360">
+</div>
+</div></section>
+ <div class="shell chapter-layout">
+<aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
+<ol>
+<li><a href="#lettura-1">Come impara una macchina?</a></li>
+<li><a href="#lettura-2">Come si aggiornano i pesi di una rete neurale?</a></li>
+<li><a href="#lettura-3">Come si verifica se ha imparato?</a></li>
+<li><a href="#cronologia">Cronologia dell’IA</a></li>
+<li><a href="#domanda">Domanda aperta</a></li>
+</ol></nav></aside>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><p class="eyebrow">Essenziale</p>
+<h2>Come impara una macchina?</h2>
+<p>Un <strong>modello</strong> è una funzione che trasforma dati in una previsione. Per elaborare immagini, suoni o parole, il computer prima li rappresenta con numeri. Il modo in cui combina quei numeri dipende da altri valori, chiamati <strong>parametri</strong>. Sono questi i valori che cambiano durante l’addestramento.</p>
+<p>Nell’apprendimento supervisionato, per ogni dato di partenza conosciamo il risultato desiderato. Il modello fa una previsione e una funzione chiamata <strong>perdita</strong> misura quanto si discosta dal risultato atteso. L’obiettivo è ridurre la perdita media su molti dati.</p>
+<p>Da dove arriva il risultato atteso quando si addestra un chatbot? Nel testo di addestramento la parola successiva è già scritta. Il modello vede solo la parte precedente e prova a prevedere il pezzo successivo. Il testo stesso fornisce il segnale per imparare.</p>
+
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a><a href="../pages/fonti.html#src-sutton">Reinforcement Learning: An Introduction · 2018</a>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Come si aggiornano i pesi di una rete neurale?</h2>
+<p>Una rete neurale è un modello organizzato in strati. In ogni strato, ciascuna unità moltiplica i valori in ingresso per dei parametri chiamati <strong>pesi</strong>, somma i prodotti e aggiunge un valore di base. Una funzione di attivazione trasforma il risultato prima di passarlo allo strato successivo. Le attivazioni non lineari permettono alla rete di rappresentare relazioni complesse.</p>
+<p><strong>Come si correggono i pesi?</strong> Dopo aver calcolato la perdita, un algoritmo ripercorre la rete dall’uscita verso l’ingresso. Per ogni peso calcola quanto e in quale direzione cambierebbe la perdita se quel peso variasse di poco. Questo calcolo si chiama retropropagazione.</p>
+<p>Un secondo algoritmo, l’ottimizzatore, usa queste informazioni per aggiornare i pesi a piccoli passi. La rete ripete il ciclo su gruppi di dati. Quando poi la usiamo per ottenere una risposta, di norma i pesi rimangono fissi. Questa fase si chiama <strong>inferenza</strong>.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-deep">Deep learning · 2015</a>
+</div></section><section class="chapter-section" id="lettura-3"><h2>Come si verifica se ha imparato?</h2>
+<p>L’obiettivo è la <strong>generalizzazione</strong>, cioè ottenere buoni risultati anche su dati nuovi. Per misurarla si tengono separati i dati di addestramento, quelli di validazione usati per scegliere la configurazione e quelli del test finale.</p>
+<p>Se l’errore sui dati di addestramento continua a scendere mentre quello di validazione aumenta, la rete potrebbe essersi adattata troppo alle particolarità dei dati già visti. Questo fenomeno si chiama <strong>overfitting</strong>.</p>
+<p>Anche un buon punteggio medio può nascondere errori sistematici. Se alcuni gruppi sono poco rappresentati nei dati, il modello può funzionare peggio per loro. Per individuare queste distorsioni, dette anche bias, bisogna confrontare i risultati nei diversi gruppi.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-fc">Are Emergent Abilities of Large Language Models a Mirage? · 2023</a><a href="../pages/fonti.html#src-hope">Training Compute-Optimal Large Language Models · 2022</a>
+</div></section><section class="chapter-section" id="cronologia"><p class="eyebrow">Cronologia</p>
+<h2>Cronologia dell’IA</h2>
+<p>All’inizio ci si chiedeva se un computer potesse sostenere una conversazione. Le tappe qui sotto mostrano come siamo arrivati ai chatbot che usiamo oggi.</p>
+<div class="timeline">
+<details><summary>1950 · Il gioco dell’imitazione</summary><p>Alan Turing propone una prova. Riusciamo a distinguere una persona da una macchina scambiando solo messaggi scritti?</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-turing">Computing Machinery and Intelligence · 1950</a>
+</div></details><details><summary>1956 · Dartmouth</summary><p>Al convegno di Dartmouth prende piede il termine “intelligenza artificiale”.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-dartmouth">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 1955</a>
+</div></details><details><summary>2017 · Il Transformer</summary><p>I ricercatori presentano il Transformer, un modo per costruire modelli che tengono conto di come le parole sono legate tra loro. Molti chatbot lo usano.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
+</div></details><details><summary>2022 · Come migliorare le risposte</summary><p>Le persone confrontano più risposte alla stessa domanda e indicano quelle più utili. I ricercatori usano queste scelte per migliorare il modello.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a>
+</div></details>
+</div></section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+<h2>Perché misurare gli errori sui dati di addestramento non basta per capire se una rete ha imparato?</h2>
+<div class="refs related">
+<span>Concetti correlati</span><a href="llm.html">Come scrive un chatbot?</a><a href="uomo-macchina.html">Chi trova l’errore?</a>
+</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="../index.html"><span>← Torna all’inizio</span>Homepage</a><a href="llm.html"><span>Capitolo successivo →</span>Come scrive un chatbot?</a></nav></article>
+</div></main><footer class="footer"><div class="shell footer-row">
+<a class="brand" href="../index.html"><img width="34" height="34" src="../assets/images/strati.svg" alt=""><span>LLM<span class="brand-light"> Ed. Civica</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
+</div></footer>
+</body>
+</html>

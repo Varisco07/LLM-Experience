@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dentro un LLM · The Intelligence Journey</title>
+<meta name="description" content="Dai token alla cittadinanza digitale. Dieci esperimenti per capire come scrive un modello linguistico.">
+<meta property="og:title" content="Dentro un LLM"><meta property="og:type" content="website"><meta property="og:description" content="Un viaggio interattivo tra linguaggio, scelte e responsabilità.">
+<link rel="icon" href="assets/images/strati.svg"><link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/viaggio.css">
+<link rel="preload" as="image" href="assets/images/viaggio/lago.webp">
+<script defer src="assets/js/modello.js"></script><script defer src="assets/js/lab.js"></script><script defer src="assets/js/viaggio.js"></script>
+<body><a class="skip" href="#esplora">Vai al primo atto</a>
+<header><a class="brand" href="#origine"><img width="38" height="38" src="assets/images/strati.svg" alt="">LLM<span>Experience</span></a>
+<nav class="js" aria-label="Modalità"><button id="explore" aria-pressed="true">Esplora</button><button id="read">Lettura</button><button id="show"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 2L14 8 3 14Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Presentazione</button></nav>
+<button class="js" id="menu" aria-label="Indice">Indice <i></i></button><noscript><a href="atlante.html">Indice</a></noscript></header>
+<main>
+<div class="opening">
+ <div class="landscape" aria-hidden="true"><div class="lake"></div><div class="mist"></div></div>
+ <figure aria-hidden="true"><canvas></canvas></figure>
+ <section id="origine" data-act="Origine"><article>
+ <small>The Intelligence Journey</small>
+ <h1>Dentro <em>un</em><br>LLM</h1>
+ <p>Come fa una macchina a scegliere la prossima parola?</p>
+ <a class="cta" href="#esplora"><span>↓</span> Inizia il viaggio</a>
+ </article></section>
+<section id="esplora" data-act="Dentro il modello">
+ <article><small>ATTO 01　 /　 Dentro il modello</small><h2>Come nasce <em>una risposta?</em></h2><p>Segui «Il cielo è» attraverso un grande modello linguistico (LLM), dal testo alla prossima parola.</p>
+ <details><summary>Approfondisci</summary><p>Durante l’inferenza il modello usa i parametri appresi per calcolare una continuazione. Ripete il calcolo includendo ogni nuovo token, fino a un criterio di arresto. Eventuali ricerche in archivi richiedono strumenti aggiuntivi.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <a href="pages/agi-asi.html">L’IA saprà fare tutto? ↗</a> <p>Dal testo «Il cielo è» si ottiene una sequenza di identificatori. Il modello ne trasforma i vettori usando, fra l’altro, l’attenzione. Dopo aver scelto «blu» tra le continuazioni possibili, usa la frase estesa per il passo seguente.</p></details></article>
+ <aside><small>Rappresentazione concettuale</small><h3>Seleziona una fase dell’inferenza.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+ <div class="dock" aria-hidden="true"></div>
+</section>
+</div>
+<section id="token" data-act="Linguaggio"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/1.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 02　 /　 Linguaggio</small><h2>Le parole <em>si dividono.</em></h2><p>Per leggere «incredibile», un modello potrebbe incontrare prima «in» e poi altri frammenti. Il vocabolario determina i confini.</p>
+ <details><summary>Approfondisci</summary><p>Un tokenizer associa ogni frammento a un identificatore. Spazi e accenti possono cambiare la sequenza. Qui dividiamo le parole in gruppi di massimo quattro caratteri e contiamo anche gli spazi, indicati con un punto centrale.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <p>Con la regola di questa prova, «Incredibile!» si divide in «Incr», «edib», «ile» e «!». Un solo termine e un segno di punteggiatura producono quattro frammenti.</p></details></article>
+ <aside><small>Simulazione didattica</small><h3>Scrivi una frase e scegli un frammento per ritrovarlo nel testo.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<section id="vettori" data-act="Significato"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/0.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 03　 /　 Significato</small><h2>Quanto dista un gatto da <em>un cane?</em></h2><p>Un embedding rappresenta un token con una lista di numeri. Contesti d’uso simili possono avvicinare due rappresentazioni.</p>
+ <details><summary>Approfondisci</summary><p>I vettori reali hanno molte dimensioni. Possiamo confrontarne la direzione con la similarità coseno. Nella mappa le posizioni sono disegnate a mano in due dimensioni. Cane e gatto condividono contesti domestici, treno e bus quelli di viaggio.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <a href="pages/coscienza.html">Una macchina può essere cosciente? ↗</a> <p>Nel disegno la tigre è vicina al gatto, mentre tram, treno e bus formano un altro gruppo. La vicinanza dipende dalle coordinate scelte e non misura una proprietà universale delle parole.</p></details></article>
+ <aside><small>Rappresentazione concettuale</small><h3>Scegli un punto e confronta i suoi vicini.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<section id="attenzione" data-act="Relazioni">
+ <article><small>ATTO 04　 /　 Relazioni</small><h2>A chi si riferisce <em>«lei»?</em></h2><p>In «Ada legge perché lei ama i libri», il pronome richiama Ada. L’attention combina informazioni dei token disponibili con pesi diversi.</p>
+ <details><summary>Approfondisci</summary><p>In un Transformer causale ogni posizione può usare se stessa e le precedenti. Più teste, in più strati, confrontano query e chiavi per pesare i valori. I collegamenti disegnati sono esempi inventati e non spiegano da soli la decisione del modello.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <a href="pages/uomo-macchina.html">Chi trova l’errore? ↗</a> <p>Nel nostro esempio il pronome «lei» assegna ad Ada un peso di 0,75. La parola «libri» collega invece le due azioni di leggere e amare. Sono numeri costruiti per mostrare il meccanismo.</p></details></article>
+ <aside><small>Simulazione didattica</small><h3>Seleziona una parola per vedere i legami illustrativi.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<section id="previsione" data-act="Generazione">
+ <article><small>ATTO 05　 /　 Generazione</small><h2>E dopo, <em>quale parola?</em></h2><p>Il modello assegna un punteggio a ogni possibile continuazione. Una temperatura bassa concentra la probabilità sulle opzioni favorite.</p>
+ <details><summary>Approfondisci</summary><p>Applichiamo softmax ai punteggi sintetici divisi per la temperatura. Con valori più alti il divario si riduce. Scegliendo una parola aggiorni il contesto. Una sequenza probabile può essere falsa. L’accuratezza si misura confrontando le risposte con riferimenti verificati.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <p>Con punteggi 2,6, 1,7 e 0,8 e temperatura 1, le probabilità arrotondate sono 63,6%, 25,9% e 10,5%. «Il cielo sembra rosso al tramonto» è uno dei percorsi possibili.</p></details></article>
+ <aside><small>Calcolo effettivo</small><h3>Varia la temperatura, poi componi la frase scegliendo una parola alla volta.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<div class="sequence"><div class="passage" aria-hidden="true"><div class="frame"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/2.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <div class="caption"><small>Dentro la macchina</small><div>Quanto può <em>ricordare?</em></div></div></div><div class="runway"></div></div>
+<section id="contesto" data-act="Memoria"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/2.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 06　 /　 Memoria</small><h2>Che cosa resta <em>in vista?</em></h2><p>La finestra di contesto limita quanti token sono disponibili insieme. Una conversazione lunga può superare questo spazio.</p>
+ <details><summary>Approfondisci</summary><p>Qui, dopo quattro messaggi, esce il più vecchio. Sistemi reali possono troncare, riassumere o rifiutare input. I parametri appresi rimangono separati dalla chat. Una memoria esterna può recuperare informazioni e reinserirle nel contesto.</p><a href="pages/llm.html">Come scrive un chatbot? ↗</a> <a href="pages/etica.html">Etica ↗</a> <p>Dopo «Destinazione Roma», «Partenza lunedì», «Due persone» e «In treno», aggiungere «Rientro venerdì» fa uscire Roma. In questo esempio la destinazione non è più disponibile al passo successivo.</p></details></article>
+ <aside><small>Simulazione didattica</small><h3>Aggiungi messaggi fino a superare i quattro posti.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section></div>
+<section id="training" data-act="Apprendimento"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/2.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 07　 /　 Apprendimento</small><h2>Che cosa cambia quando <em>si impara?</em></h2><p>Durante l’addestramento, uno scarto tra previsione e obiettivo guida la modifica dei parametri. Generare una risposta di norma li lascia invariati.</p>
+ <details><summary>Approfondisci</summary><p>Usiamo due coppie pulite. Per x = 1 il valore atteso è 2. Il modello prevede w × x. L’errore quadratico è (w − 2)². Sottraiamo un quarto del gradiente 2(w − 2) a w. Verifichiamo poi su x = 3, con obiettivo 6. Un LLM usa molti parametri e tipicamente una perdita di entropia incrociata.</p><a href="pages/fondamenti.html">Come impara l’IA? ↗</a> <a href="pages/infrastrutture.html">Dove gira un chatbot? ↗</a> <p>Partendo da zero il peso passa a 1 e poi a 1,5. L’errore scende da 4 a 1 e poi a 0,25. Su x = 3 la previsione passa da 0 a 3 e poi a 4,5. Un solo caso di prova non dimostra la capacità di generalizzare.</p></details></article>
+ <aside><small>Calcolo effettivo</small><h3>Aggiorna il peso e confronta l’errore sul dato di prova.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<section id="verifica" data-act="Affidabilità"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/4.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 08　 /　 Affidabilità</small><h2>Ti fidi di <em>questa fonte?</em></h2><p>Una citazione può avere autori, titolo e data plausibili anche quando il documento non esiste. Come la controlleresti?</p>
+ <details><summary>Approfondisci</summary><p>Apri la pubblicazione, confronta titolo, autori e anno, poi cerca la frase che sostiene la tesi. Un riferimento autentico può essere usato fuori contesto. Se manca un riscontro, segnala il dubbio prima di condividere.</p><a href="pages/ai-safety.html">Come evitiamo gli errori? ↗</a> <a href="pages/uomo-macchina.html">Chi trova l’errore? ↗</a> <a href="pages/fonti.html">Biblioteca ↗</a> <p>La prima versione di <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> è del 2017. Attribuirlo al solo Vaswani trascura gli altri sette autori. Il presunto Nobel per il Transformer è inventato, come si può verificare nell’<a href="https://www.nobelprize.org/all-nobel-prizes-2018/">elenco dei premi del 2018</a>.</p></details></article>
+ <aside><small>Simulazione didattica</small><h3>Indaga queste risposte sul Transformer. Una è inventata per la prova.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section>
+<div class="sequence"><div class="passage" aria-hidden="true"><div class="frame"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/3.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <div class="caption"><small>Tecnologia e società</small><div>Fuori dal <em>modello.</em></div></div></div><div class="runway"></div></div>
+<section id="persone" data-act="Cittadinanza"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/3.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 09　 /　 Cittadinanza</small><h2>Chi prende <em>la decisione?</em></h2><p>Delegare una mansione cambia il lavoro di chi verifica il risultato. Una decisione che riguarda diritti richiede responsabilità e possibilità di contestazione.</p>
+ <details><summary>Approfondisci</summary><p>Dati storici possono riprodurre discriminazioni. Prima di usare un sistema, confronta gli errori tra gruppi, limita i dati personali e identifica chi può correggere la decisione. L’AI Act europeo distingue gli obblighi in base all’uso e al rischio. Consulta il testo ufficiale nelle fonti per le scadenze.</p><a href="pages/umanita.html">Perché farlo noi? ↗</a> <a href="pages/lavoro.html">Il futuro del lavoro ↗</a> <a href="pages/economia.html">Chi ci guadagna? ↗</a> <a href="pages/etica.html">Etica ↗</a> <a href="pages/societa.html">Chi decide per noi? ↗</a> <p>In ufficio lo smistamento automatico sposta il lavoro sulla gestione delle eccezioni. Una grafica controlla le licenze delle bozze. Un docente evita di condividere dati identificabili. Un funzionario verifica i documenti originali e indica la procedura di riesame. Vedi il <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">regolamento UE 2024/1689</a>.</p></details></article>
+ <aside><small>Scenario ipotetico</small><h3>Scegli un ambito e individua chi deve intervenire.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button></aside>
+</section></div>
+<section id="futuro" data-act="Scelte"><div class="photo" aria-hidden="true"><img src="assets/images/viaggio/5.webp" width="764" height="336" alt="" loading="lazy"></div>
+ <article><small>ATTO 10　 /　 Scelte</small><h2>Che cosa saprai rifare <em>da solo?</em></h2><p>Prima prova, poi confronta il tuo ragionamento con il suggerimento di un chatbot. Infine cambia problema e ricomincia senza aiuti.</p>
+ <details><summary>Approfondisci</summary><p>Per la classe 5Bi il valore dell’IA si vede in ciò che sappiamo fare dopo averla usata. Chi decide l’accesso agli strumenti, il consumo di risorse e i criteri di valutazione? Di fronte a una consegna diversa, sapresti ancora motivare la tua scelta?</p><a href="pages/futuro.html">Scenari futuri ↗</a> <a href="pages/competenze.html">Prepararsi al futuro ↗</a> <a href="pages/conclusioni.html">Conclusioni e dibattito ↗</a> <a href="pages/fonti.html">Biblioteca ↗</a> <p>Un laboratorio condiviso può ampliare l’accesso. Strumenti a pagamento possono invece accentuare i divari. Una terza strada alterna attività assistite e prove autonome, valutando anche costi e consumo di risorse.</p></details></article>
+ <aside><small>Scenario ipotetico</small><h3>Esplora tre futuri possibili per una scuola.</h3><div class="lab"></div><button class="reset js">↺ Ripristina</button><a class="end" href="pages/conclusioni.html">Conclusioni e dibattito ↗</a></aside>
+</section></main>
+<footer class="js"><small id="status"></small><div id="scale"></div><button id="pause" aria-label="Pausa animazioni">II</button><button id="prev" aria-label="Indietro">←</button><button id="next" aria-label="Avanti">→</button></footer>
+<dialog aria-label="Indice"><form method="dialog"><button>Chiudi ×</button></form><h3>Indice</h3><a href="#origine">00　Origine</a><a href="#esplora">01　Dentro il modello</a><a href="#token">02　Linguaggio</a><a href="#vettori">03　Significato</a><a href="#attenzione">04　Relazioni</a><a href="#previsione">05　Generazione</a><a href="#contesto">06　Memoria</a><a href="#training">07　Apprendimento</a><a href="#verifica">08　Affidabilità</a><a href="#persone">09　Cittadinanza</a><a href="#futuro">10　Scelte</a><a href="atlante.html">Atlante dei 16 capitoli ↗</a><a href="assets/presentazione.pdf">Slide PDF ↗</a>
+<label>Grafica <select id="quality"><option>Cinematic</option><option selected>Balanced</option><option>Lightweight</option></select></label>
+<button id="director">Apri regia ↗</button></dialog></body></html>

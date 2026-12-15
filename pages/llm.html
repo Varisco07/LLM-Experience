@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come scrive un chatbot? | LLM ed Educazione Civica</title>
+<meta name="description" content="Un grande modello linguistico (LLM) calcola quali pezzi di testo potrebbero seguire quelli già letti. A ogni passaggio usa la domanda e la parte di risposta già prodotta per stimare le probabilità del prossimo token.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dentro gli LLM | LLM ed Educazione Civica">
+<meta property="og:description" content="Un grande modello linguistico (LLM) calcola quali pezzi di testo potrebbero seguire quelli già letti. A ogni passaggio usa la domanda e la parte di risposta già prodotta per stimare le probabilità del prossimo token.">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+
+<link rel="stylesheet" href="../assets/css/strumenti.css">
+<script defer src="../assets/js/indice.js"></script>
+<script defer src="../assets/js/strumenti.js"></script>
+<link rel="stylesheet" href="../assets/css/atlante.css">
+</head>
+<body class="chapter location-1">
+<a class="skip" href="#main">Salta al contenuto</a><header class="top"><div class="shell top-row">
+ <a class="brand" href="../index.html" aria-label="LLM ed Educazione Civica, homepage"><img width="34" height="34" src="../assets/images/strati.svg" alt=""><span>LLM<span class="brand-light"> Ed. Civica</span></span></a>
+ <nav class="primary" aria-label="Navigazione principale"><a href="../index.html">Home</a><a href="../atlante.html#esplora" aria-current="page">Capitoli</a><a href="../pages/etica.html">Etica</a><a href="../pages/fonti.html">Fonti</a></nav>
+
+ </div></header>
+ 
+ <main id="main" tabindex="-1"><section class="chapter-hero"><div class="shell">
+ <nav class="crumb" aria-label="Percorso"><a class="backlink" href="../index.html#esplora">← Torna al viaggio</a><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../atlante.html#esplora">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">Come scrive un chatbot?</span></nav>
+ <div class="chapter-head">
+<div>
+<p class="eyebrow">Capitolo 03 / 17</p>
+<h1>Come scrive un chatbot?</h1>
+<p>Un grande modello linguistico (LLM) calcola quali pezzi di testo potrebbero seguire quelli già letti. A ogni passaggio usa la domanda e la parte di risposta già prodotta per stimare le probabilità del prossimo token.</p>
+</div>
+<img class="chapter-art" src="../assets/images/transformer.svg" alt="Flusso di connessioni tra due sequenze di token" width="640" height="360">
+</div>
+</div></section>
+ <div class="shell chapter-layout">
+<aside class="chapter-aside"><nav aria-label="Indice del capitolo"><p class="eyebrow">In questo capitolo</p>
+<ol>
+<li><a href="#lettura-1">Come funziona un LLM?</a></li>
+<li><a href="#lettura-2">Perché serve il contesto?</a></li>
+<li><a href="#lettura-3">Come impara e perché sbaglia</a></li>
+
+<li><a href="#flusso">Dal testo alla risposta</a></li>
+<li><a href="#domanda">Domanda aperta</a></li>
+</ol></nav></aside>
+ <article class="reading"><section class="chapter-section" id="lettura-1"><h2>Come funziona un LLM?</h2>
+<p>Il primo passaggio è la <strong>tokenizzazione</strong>. Un algoritmo divide il testo in unità del suo vocabolario, i token. Un token può comprendere una parola, una sua parte, uno spazio o un segno di punteggiatura. A ogni token corrisponde un numero identificativo.</p>
+<p>L’identificativo serve a recuperare una lista di valori appresi durante l’addestramento, chiamata <strong>vettore</strong>. Questa rappresentazione permette alla rete di confrontare e combinare informazioni. Il modello tiene conto anche della posizione dei token, perché cambiare l’ordine delle parole può cambiare il significato della frase.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
+</div></section><section class="chapter-section" id="lettura-2"><h2>Perché serve il contesto?</h2>
+<p>La maggior parte dei chatbot moderni usa una rete chiamata <strong>Transformer</strong>. In ogni strato, un meccanismo chiamato attenzione stabilisce quanto ciascun token disponibile contribuisce alla rappresentazione della posizione che si sta elaborando.</p>
+<p>Come si stabiliscono questi contributi? Lo strato ricava da ogni vettore tre nuove rappresentazioni, dette richiesta, chiave e valore. Confronta la richiesta della posizione corrente con le chiavi delle posizioni accessibili. Trasforma i punteggi ottenuti in pesi che sommano a uno e li usa per combinare i valori.</p>
+<p>Per questo “pesca” può assumere rappresentazioni diverse dopo “mangio una” e dopo “vado a”. Più gruppi di attenzione lavorano in parallelo e una rete interna a ogni strato elabora il risultato. Ripetendo il processo, il modello integra informazioni anche da parole distanti.</p>
+<p>La <strong>finestra di contesto</strong> limita il numero di token che il modello può elaborare insieme. Se una parte della conversazione viene esclusa, il modello può usarla solo se il sistema gliela fornisce di nuovo, per intero o in forma riassunta.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a><a href="../pages/fonti.html#src-moe">Switch Transformers · 2022</a>
+</div></section><section class="chapter-section" id="lettura-3"><h2>Come impara e perché sbaglia</h2>
+<p>Durante il preaddestramento, il modello stima la probabilità del token successivo in molte posizioni di un testo. Più bassa è la probabilità assegnata al token che compare davvero, maggiore è la penalità. La retropropagazione permette di correggere i parametri. Una fase successiva può usare istruzioni, risposte curate e preferenze umane per migliorare il modo in cui risponde alle richieste.</p>
+<p><strong>Perché può inventare fatti?</strong> Il calcolo premia la capacità di prevedere il testo. Un’affermazione falsa può seguire perfettamente gli schemi linguistici appresi. La probabilità dei token misura quanto la frase sia attesa in quel contesto, non la probabilità che il fatto sia vero.</p>
+<p>Alcuni chatbot consultano documenti prima di rispondere. Il sistema inserisce i brani recuperati nel contesto. Per controllare una risposta bisogna comunque verificare che la fonte esista e sostenga proprio quella conclusione.</p>
+<div class="refs">
+<span>Fonti</span><a href="../pages/fonti.html#src-instruct">Training language models to follow instructions with human feedback · 2022</a><a href="../pages/fonti.html#src-transformer">Attention Is All You Need · 2017</a>
+</div></section><section class="chapter-section" id="flusso"><h2>Dal testo alla risposta</h2>
+<p>Dall’ultimo strato il modello ricava un punteggio per ogni token del vocabolario. Una funzione chiamata <strong>softmax</strong> trasforma questi punteggi in probabilità che, sommate, danno il 100%.</p>
+<p>Il programma può scegliere il token più probabile oppure estrarne uno in base alle probabilità. La <strong>temperatura</strong> regola quanto pesano le differenze tra i punteggi prima della conversione. Abbassandola si favoriscono i primi candidati, alzandola si rendono più probabili anche le alternative.</p>
+<p>Il token scelto diventa parte del contesto. Il modello ricalcola le probabilità per la posizione successiva. Questo ciclo, chiamato generazione autoregressiva, termina quando viene generato un segnale di fine o si raggiunge un limite impostato dal programma.</p>
+<ol class="flow"><li>Token e vettori</li><li>Attenzione al contesto</li><li>Probabilità dei token</li><li>Scelta e nuovo contesto</li></ol>
+</section><section class="question chapter-section" id="domanda"><p class="eyebrow">Domanda aperta</p>
+<h2>Un chatbot ti consiglia un libro per la tesina. Come controlli che esista davvero?</h2>
+<div class="refs related">
+<span>Concetti correlati</span><a href="fondamenti.html">Come impara l’IA?</a><a href="infrastrutture.html">Dove gira un chatbot?</a><a href="ai-safety.html">Come evitiamo gli errori?</a>
+</div></section><nav class="next-prev" aria-label="Capitoli adiacenti"><a href="fondamenti.html"><span>← Capitolo precedente</span>Come impara l’IA?</a><a href="uomo-macchina.html"><span>Capitolo successivo →</span>Chi trova l’errore?</a></nav></article>
+</div></main><footer class="footer"><div class="shell footer-row">
+<a class="brand" href="../index.html"><img width="34" height="34" src="../assets/images/strati.svg" alt=""><span>LLM<span class="brand-light"> Ed. Civica</span></span></a><span class="footer-credit">Varisco Nicolò e Greco Manuel 5Bi</span><nav aria-label="Risorse"><a href="../pages/fonti.html">Fonti e glossario</a></nav>
+</div></footer>
+</body>
+</html>

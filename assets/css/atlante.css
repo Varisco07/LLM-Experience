@@ -1,0 +1,137 @@
+:root:not(.chiaro) {
+  --sfondo:#050608;
+  --sfondo-sezioni:#0b0e13;
+  --superficie:#10161b;
+  --colore-bordi:#383d43;
+  --testo-secondario:#c2c7cb;
+  --accento:#ffb454;
+  --ciano:#55dde0;
+  --su-accento:#070920;
+}
+:root { --carattere-titoli:'Inter',sans-serif }
+.shell { width:min(88%,1280px) }
+.top { background:var(--sfondo); border-color:var(--colore-bordi) }
+.top-row { min-height:76px }
+.brand,.top .brand { font:730 1.36rem/1 var(--carattere-testo); letter-spacing:-.05em; gap:.55rem }
+.brand svg { color:var(--accento) }
+.brand-light { letter-spacing:-.04em; font-weight:450; color:var(--testo-secondario); font-size:.84em }
+.primary { gap:clamp(1rem,2.4vw,2.4rem) }
+.primary a { position:relative; font-size:.91rem; font-weight:500; color:var(--testo-secondario) }
+.primary a[aria-current] { color:var(--testo-principale) }
+.primary a[aria-current]::after {
+  content:""; position:absolute; inset:auto 0 -.36rem; height:2px;
+  background:var(--accento); border-radius:4px;
+}
+.strumenti { gap:4px }
+.strumenti button { background:transparent; border-radius:50%; width:42px; padding:0; border-color:transparent }
+#presenta { order:3; width:auto; padding-inline:1.04rem; border-radius:30px; border-color:var(--colore-bordi); margin-left:.7rem; font-weight:530; background:var(--sfondo-sezioni) }
+#presenta:hover { border-color:var(--accento) }
+#presenta svg { width:16px; fill:currentColor }
+.copertina {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 68% 50%,#101632,transparent 58%),var(--sfondo);
+}
+.chiaro .copertina { background:linear-gradient(105deg,white,#dee7ff) }
+.copertina .shell { display:grid; min-height:clamp(550px,44.5vw,660px); align-content:center; padding-block:4rem 6.4rem; position:relative }
+.edizione { display:flex; align-items:center; gap:.75rem; color:var(--accento); font: .78rem var(--carattere-monospaziato); text-transform:uppercase; letter-spacing:.14em; margin-bottom:1.5rem }
+.edizione::before { content:""; width:30px; height:2px; background:var(--accento) }
+.edizione span { opacity:.62 }
+.hero-copy { max-width:49% }
+.copertina h1 { font-size:clamp(4rem,7.65vw,7.1rem); line-height:.97; font-weight:660; letter-spacing:-.075em; margin-left:-.045em }
+.copertina h1 span { display:block; width:fit-content; color:transparent; background:linear-gradient(100deg,#67daff,#718cff 45%,#ad83ff 74%,#f0abf7); background-clip:text; padding-right:.07em }
+.chiaro .copertina h1 span { background-image:linear-gradient(105deg,#007aa3,#4442de,#95358e) }
+.sommario { color:var(--testo-secondario); max-width:43ch; font-size:clamp(1rem,1.35vw,1.22rem); line-height:1.6; margin:1.55rem 0 1.95rem; letter-spacing:-.015em; text-wrap:pretty }
+.azioni { display:flex; gap:.9rem; flex-wrap:wrap }
+.button { border-radius:50px; min-height:50px; padding:.78rem 1.35rem; font-weight:580; font-size:.94rem }
+.button.primary-button { background:linear-gradient(110deg,#536cf5,#7853e9); box-shadow:0 6px 32px #5651ed33; color:white; border-color:#998bff66 }
+.button.primary-button:hover { filter:brightness(1.12) }
+.button.secondary { border-color:#ffffff38; background:#0b0f1bba }
+.button.secondary:hover { border-color:var(--accento) }
+.piede { position:absolute; inset:auto 0 1.7rem; display:flex; align-items:center; justify-content:space-between; color:var(--testo-secondario) }
+.piede a { display:flex; align-items:center; gap:.62rem; text-decoration:none; font:500 .84rem var(--carattere-testo); color:inherit; border:none; background:none; padding:.6rem 0 }
+.piede a:hover { color:var(--accento) }
+.piede svg { color:var(--accento) }
+.pathways { border-color:var(--colore-bordi) }
+.section-pad { padding-block:clamp(2rem,3.35vw,3.6rem) 4rem }
+.titoli { display:flex; align-items:center; justify-content:space-between }
+.titoli h2 { font-size:clamp(1.7rem,2.5vw,2.55rem); font-weight:630; letter-spacing:-.055em }
+.universe-grid { margin-top:1.5rem; gap:1.2rem }
+.universe { border-radius:0; border-color:var(--colore-bordi); background:var(--superficie) }
+.universe:hover { border-color:var(--accento) }
+.card-no,.card-arrow { top:1rem; border-radius:30px }
+.card-arrow { right:1rem }
+.card-no { left:1rem; padding:.45rem .7rem }
+.universe-body { padding:1.3rem }
+.chapter-head h1 { font-weight:550; letter-spacing:-.063em }
+.chapter-hero { background:radial-gradient(ellipse at 76% 10%,#1b2045,transparent 60%),var(--sfondo-sezioni) }
+.chapter-art { border:1px solid var(--colore-bordi) }
+.chapter-section .button { margin-top:1rem }
+@media(max-width:1050px) {
+  .shell { width:92% }
+  .top-row { gap:.7rem }
+  .primary { gap:1rem }
+  .top .brand { font-size:1.05rem }
+  .azioni .button { padding:.65rem .95rem; font-size:.86rem }
+  #presenta { margin:0; padding:0; width:42px; font-size:0; gap:0 }
+}
+@media(max-width:820px) {
+  .top-row { gap:0 }
+  .primary a { font-size:.85rem }
+  .primary a[aria-current]::after { bottom:0 }
+  .copertina .shell { min-height:485px; padding-block:3rem 6rem }
+  .copertina h1 { font-size:8vw }
+  .hero-copy { max-width:54% }
+  .sommario { max-width:92% }
+  .azioni { gap:.5rem }
+  .azioni .button { padding:.65rem .75rem; gap:.5rem; font-size:.81rem }
+}
+@media(max-width:700px) {
+  .shell { width:90% }
+  .primary { gap:0 }
+  .primary a { padding:.6rem 0; font-size:clamp(.72rem,3.3vw,.87rem) }
+  .top .brand svg { width:29px; height:29px }
+  .top .brand { gap:.3rem; font-size:1rem }
+  .strumenti { gap:0 }
+  .copertina .shell { padding:2.3rem 0 min(91vw,425px); min-height:0 }
+  .hero-copy { max-width:100% }
+  .copertina h1 { font-size:min(15.8vw,5.5rem) }
+  .edizione { margin-bottom:1rem; font-size:.68rem }
+  .sommario { margin:1rem 0 1.35rem; max-width:42ch; font-size:1rem }
+  .piede { bottom:.15rem }
+  .piede a,  .azioni .button { min-height:46px; padding-inline:3.2vw }
+  .titoli h2 { font-size:1.42rem }
+}
+@media(max-width:370px) {
+  .azioni .button { padding:.6rem; font-size:.76rem }
+  .azioni svg { display:none }
+  .titoli h2 { font-size:1.22rem }
+}
+@media(min-width:821px) and (max-width:1120px) {
+  .primary { gap:.85rem }
+  .primary a { font-size:.84rem }
+}
+@media(max-width:370px) {
+  /* Il logo resta il collegamento alla home. */
+  .primary a:first-child { display:none }
+}
+
+/* Atlante e lettura dei capitoli */
+.brand img{width:1.55em;height:auto}
+.chiaro .brand img{filter:brightness(.08)}
+.location-0{--place:url(../images/viaggio/0.webp)}
+.location-1{--place:url(../images/viaggio/1.webp)}
+.location-2{--place:url(../images/viaggio/2.webp)}
+.location-3{--place:url(../images/viaggio/3.webp)}
+.location-4{--place:url(../images/viaggio/4.webp)}
+.location-5{--place:url(../images/viaggio/5.webp)}
+:root:not(.chiaro) .chapter-hero{background:linear-gradient(90deg,#06090df5,#070b10bc 66%,#070b1066),var(--place) center/cover}
+:root:not(.chiaro) .chapter-head p:not(.eyebrow){color:#e6e7ea}
+.chapter-head .chapter-art{border-radius:0}
+.crumb .backlink{border-right:1px solid var(--colore-bordi);padding-right:1.1rem;margin-right:.6rem;color:var(--accento)}
+:root:not(.chiaro) .copertina{background:linear-gradient(90deg,#080b11f5,#080b115e 70%),url(../images/viaggio/lago.webp) center/cover}
+.copertina h1 span,.chiaro .copertina h1 span{color:inherit;background:none;font:italic 1.06em/.95 Georgia,serif;letter-spacing:-.06em}
+.button.primary-button{background:var(--accento);border:0;color:var(--su-accento);box-shadow:none}
+@media(max-width:700px){
+ .copertina .shell{padding-bottom:7rem}
+ .crumb .backlink{flex-basis:100%;border:0;margin-bottom:.5rem}
+}

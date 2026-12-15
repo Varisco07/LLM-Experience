@@ -1,0 +1,65 @@
+name: Controlli del sito
+
+on:
+  workflow_call:
+  push:
+    branches:
+      - develop
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifica le pagine e i percorsi locali
+        shell: bash
+        run: |
+          test -f index.html
+          test -f 404.html
+          test -f GUIDA-CODICE.md
+          test -f assets/css/site.css
+          node --check assets/js/viaggio.js
+          node --check assets/js/lab.js
+          node --check assets/js/modello.js
+          node --check assets/js/indice.js
+          node --check assets/js/strumenti.js
+
+          for pagina in index.html atlante.html 404.html pages/*.html; do
+            grep -q '<title>' "$pagina"
+            grep -q '<main' "$pagina"
+            grep -q '<footer' "$pagina"
+            while IFS= read -r attributo; do
+              indirizzo=${attributo#*=\"}
+              indirizzo=${indirizzo%\"}
+              case "$indirizzo" in
+                https://*|http://*|mailto:*|data:image/*) continue ;;
+              esac
+              # Se il link inizia con #, la sezione si trova nella pagina corrente.
+              percorso_relativo=${indirizzo%%#*}
+              destinazione="$pagina"
+              if [[ -n "$percorso_relativo" ]]; then
+                destinazione="$(dirname "$pagina")/$percorso_relativo"
+              fi
+              if [[ ! -f "$destinazione" ]]; then
+                echo "Collegamento non valido in $pagina: $indirizzo"
+                exit 1
+              fi
+              if [[ "$indirizzo" == *'#'* && -n "${indirizzo#*#}" ]]; then
+                # Cerca nel file di destinazione l’id indicato dopo il cancelletto.
+                grep -Fq "id=\"${indirizzo#*#}\"" "$destinazione" || {
+                  echo "Sezione assente in $pagina: $indirizzo"
+                  exit 1
+                }
+              fi
+            done < <(grep -Eo '(href|src)="[^"]+"' "$pagina" || true)
+          done
+          echo "Controllo dei file e dei collegamenti completato."
