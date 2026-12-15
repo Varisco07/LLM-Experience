@@ -2,7 +2,7 @@
 
 ## Dentro un LLM · The Intelligence Journey
 
-[IA ed etica](etica.html) propone un caso interattivo su scuola e privacy. La [consegna](etica.html#consegna) riporta i requisiti del progetto.
+[IA ed etica](etica.html) tratta IA dei governi, sorveglianza e dati personali con tre casi da discutere in classe. La [consegna](etica.html#consegna) riporta i requisiti del progetto.
 
 Apri [la home](index.html). In **Esplora** scorri o usa le frecce. **Approfondimenti** apre i testi del tema corrente. Le [dispense](dispense.html) hanno un indice di dieci capitoli, con fonti e glossario nel capitolo 08. [IA e LLM](ia.html) introduce i concetti di base.
 

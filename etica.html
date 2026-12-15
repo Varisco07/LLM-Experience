@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA ed etica · Educazione civica</title>
-<meta name="description" content="Un solo accesso alla piattaforma scolastica. Basta per giudicare uno studente? Un caso interattivo su IA, privacy e diritto di replica.">
+<meta name="description" content="IA dei governi, sorveglianza, libertà e dati personali. Tre casi da discutere in classe e una domanda aperta.">
 <link rel="icon" href="assets/images/strati.svg">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/viaggio.css?v=semplice1">
-<link rel="stylesheet" href="assets/css/etica.css">
+<link rel="stylesheet" href="assets/css/etica.css?v=diritti">
 </head>
 <body class="live home">
 <header>
@@ -18,44 +18,61 @@
 <a class="basics" href="index.html">← Home</a>
 </header>
 <main>
-<div class="case">
-<div>
-<small>Educazione civica　 /　 IA ed etica</small>
-<h1>Un solo<br><em>accesso.</em></h1>
-<p>In una settimana Giulia ha aperto la piattaforma scolastica una sola volta. Un sistema di IA confronta le sue attività con quelle degli anni scorsi e segnala un possibile rischio di abbandono.</p>
-<p>Sei il docente. Quanto ti fidi di questa previsione?</p>
-</div>
-<fieldset>
-<legend>Che cosa fai?</legend>
-<details name="scelta">
-<summary>Avviso subito la famiglia</summary>
-<p>Potresti offrire aiuto in tempo. Ma la famiglia legge «rischio di abbandono» prima che Giulia possa spiegarsi. Come comunicheresti il dubbio senza darle un’etichetta?</p>
-</details>
-<details name="scelta">
-<summary>Parlo in privato con Giulia</summary>
-<p>Giulia ti mostra gli esercizi sul quaderno. Il colloquio chiarisce la situazione. Ti serve davvero chiederle anche perché a casa si collega così poco?</p>
-</details>
-<details name="scelta">
-<summary>Ignoro la segnalazione</summary>
-<p>Eviti un allarme ingiustificato. Se invece Giulia avesse smesso di studiare, come potresti accorgertene in tempo rispettando la sua privacy?</p>
-</details>
-<a class="cta" href="#contesto">Scopri cosa manca ↓</a>
-</fieldset>
-</div>
-<div class="discussion" id="contesto">
-<small>Il dato mancante　 /　 Caso di fantasia</small>
-<h2>Giulia studia <em>offline.</em></h2>
-<p>Il lunedì scarica tutto il materiale perché a casa la connessione è instabile. Ha finito gli esercizi. Il registro conta gli accessi, ma non vede le ore passate sul quaderno.</p>
-<p>Un modello può imparare che in passato pochi accessi accompagnavano spesso un abbandono. Se gli studenti con una connessione instabile vengono segnalati più spesso anche quando studiano, chi ha meno risorse rischia più controlli.</p>
-<h3>Quanta privacy vale un aiuto in più?</h3>
-<p>La scuola propone di registrare anche il tempo trascorso su ogni pagina. Alzate la mano se siete favorevoli. Quale informazione potrebbe darvi un colloquio che un cronometro non può misurare?</p>
-<h3>La nostra proposta</h3>
-<p>Usare la segnalazione per offrire un colloquio riservato. Spiegare a Giulia quali dati hanno generato l’avviso e permetterle di correggerli. Evitare effetti automatici sul voto e cancellare le segnalazioni quando non servono più.</p>
-<p>Il GDPR richiede di limitare i dati a quelli necessari e di conservarli solo per il tempo utile allo scopo. Riconosce anche il diritto di rettificare dati inesatti. In questo caso il numero di accessi è corretto. Chi dovrebbe poter contestare la conclusione che ne trae l’IA?</p>
-<div class="links">
-<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/ita" target="_blank" rel="noopener">GDPR · articoli 5 e 16 ↗</a>
-<a href="dispense.html#cap-contesto">Approfondimenti sulla privacy →</a>
-</div>
+<div class="scene" id="inizio">
+<div><small>Educazione civica</small><h1>IA ed<br><em>etica</em></h1></div>
+<div class="topics"><a href="#governi"><span>02</span>Governi ↓</a>
+<a href="#sorveglianza"><span>03</span>Sorveglianza ↓</a>
+<a href="#casi"><span>04</span>Tre casi ↓</a>
+<a href="#dati"><span>05</span>Dati personali ↓</a>
+<a href="#domanda"><span>06</span>Domanda aperta ↓</a></div></div>
+<div class="scene" id="governi">
+<div class="heading"><small>02　 /　 Governi</small>
+<h2>I governi hanno un’IA <em>più potente di quelle che usiamo noi?</em></h2></div>
+<div class="copy"><p>Le informazioni pubbliche sui sistemi riservati sono limitate. Per confrontare due sistemi occorre distinguere le capacità del modello, i dati a cui accede e gli strumenti che può utilizzare.</p>
+<p>Un sistema con accesso a dati aggiornati può fare previsioni migliori in un settore specifico anche usando lo stesso modello disponibile al pubblico. Per dimostrare una superiorità generale servirebbero prove comparabili su più compiti.</p>
+<a class="next" href="#sorveglianza">Sorveglianza ↓</a></div></div>
+<div class="scene" id="sorveglianza">
+<div class="heading"><small>03　 /　 Sorveglianza</small>
+<h2>Chi controlla <em>chi ci osserva?</em></h2></div>
+<div class="copy"><p>La sorveglianza automatizzata permette di collegare osservazioni raccolte in luoghi e momenti diversi. La possibilità di essere identificati può dissuadere le persone dal partecipare ad attività legittime. Questo effetto sulla libertà di comportamento può manifestarsi anche in assenza di sanzioni.</p>
+<p>L’articolo 17 della Costituzione ci dà il diritto di riunirci pacificamente e senza armi. Per esempio, possiamo partecipare a una manifestazione.</p>
+<p>In generale, l’AI Act vieta alla polizia di usare l’IA per riconoscere a distanza, in tempo reale, i volti delle persone nei luoghi aperti al pubblico. La legge ammette alcune eccezioni precise, come la ricerca di una persona scomparsa.</p>
+<h3>Informazione e propaganda</h3>
+<p>Un video falso può attribuire a un candidato parole mai dette. Prima di condividerlo, cerca la registrazione completa e confrontala con fonti indipendenti.</p>
+
+<h3>Approfondimenti</h3>
+<p>Il riconoscimento biometrico a distanza confronta i tratti rilevati con quelli presenti in un archivio. Una corrispondenza può essere errata. Per valutare l’impatto sui diritti contano anche chi può accedere ai risultati, per quanto tempo e con quali possibilità di contestazione.</p>
+<div class="refs"><span>Fonti</span><a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita">AI Act · art. 5</a><a href="https://www.senato.it/istituzione/la-costituzione/parte-i/titolo-i/articolo-17" target="_blank" rel="noopener">Costituzione · art. 17</a><a href="dispense.html#cap-persone">AI Act e Costituzione italiana →</a></div>
+<a class="next" href="#casi">Tre casi ↓</a></div></div>
+<div class="scene" id="casi">
+<div class="heading"><small>04　 /　 Tre casi</small>
+<h2>Tre casi <em>da discutere in classe</em></h2></div>
+<div class="copy"><p>Un audio può essere falso e un registro degli accessi può raccontare solo una parte della storia. Per ogni caso proviamo a capire quale informazione manca prima di giudicare un compagno.</p>
+<div><h4>Deepfake · Un vocale sembra autentico. Lo inoltri?</h4>
+<p>In un audio sembra che un compagno insulti un prof. Potrebbe essere un deepfake, cioè una voce imitata con l’IA. Se lo giri in classe, rischi di metterlo nei guai.</p>
+<p>Non inoltrarlo. Parlane in privato con lui. Se ci sono minacce, conserva il messaggio, chiedi aiuto a un adulto di fiducia e segnalalo alla piattaforma.</p></div>
+<div><h4>Discriminazione · Pochi accessi significano poco impegno?</h4>
+<p>Una ragazza scarica il materiale il lunedì e studia offline perché a casa la connessione va male. Per il programma della scuola si collega troppo poco. Da questo possiamo davvero dire che non studia?</p>
+<p><strong>Chi deve controllare?</strong> La scuola decide come usare la segnalazione. Prima di giudicare, il docente può parlare con la ragazza e guardare gli esercizi che ha fatto.</p></div>
+<div><h4>Sorveglianza · Rinunceresti a fare una domanda?</h4>
+<p>Immagina che ogni domanda fatta a un tutor digitale resti visibile ai docenti per cinque anni. Chiederesti ancora aiuto su un argomento che ti mette in imbarazzo? Sentirsi osservati può cambiare il modo in cui si studia.</p>
+<p><strong>Un’alternativa.</strong> Al prof potrebbe bastare sapere che dieci studenti hanno chiesto aiuto sui cicli in PHP. Può ripassare i cicli con tutta la classe senza leggere le domande di ciascuno.</p></div>
+<a class="next" href="#dati">Dati personali ↓</a></div></div>
+<div class="scene" id="dati">
+<div class="heading"><small>05　 /　 Dati personali</small>
+<h2>Prima di caricare un file <em>in un chatbot</em></h2></div>
+<div class="copy"><p>Immagina che una formula per calcolare la media dei voti dia un errore. Per chiedere aiuto al chatbot basta copiare la formula e usare due voti inventati. Così eviti di mandare i nomi e i voti veri dei tuoi compagni.</p>
+<p>Il GDPR è il regolamento europeo che protegge i dati personali. Chi raccoglie i tuoi dati deve avere un motivo previsto dalla legge, spiegarti come li userà e prendere solo quelli che servono. Puoi chiedere di vedere i tuoi dati e di correggere gli errori.</p>
+<h3>Approfondimenti</h3>
+<p>La minimizzazione dei dati inizia prima dell’invio. Bisogna stabilire quali informazioni siano indispensabili per lo scopo dichiarato. Anche senza il nome, la combinazione di classe, data e dettagli personali può rendere riconoscibile una persona.</p>
+<div class="refs"><span>Fonti</span><a target="_blank" rel="noopener" href="https://www.garanteprivacy.it/regolamentoue">GDPR · Garante Privacy</a><a target="_blank" rel="noopener" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Etica dell’IA · UNESCO</a></div>
+<a class="next" href="#domanda">Domanda aperta ↓</a></div></div>
+<div class="scene" id="domanda">
+<div class="heading"><small>06　 /　 Domanda aperta</small>
+<h2>Se un governo usa un’IA riservata per prendere decisioni su di noi, <em>chi dovrebbe controllarla?</em></h2></div>
+<div class="copy">
+<a class="next" href="#inizio">Torna all’inizio ↑</a></div></div>
+<div class="assignment">
 <details id="consegna">
 <summary>Consegna del progetto</summary>
 <h3>Educazione civica · IA ed etica</h3>
