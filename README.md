@@ -1,4 +1,6 @@
-# Dentro un LLM · The Intelligence Journey
+# LLM-Experience
+
+## Dentro un LLM · The Intelligence Journey
 
 Apri [index.html](index.html). In **Esplora** scorri o usa le frecce in basso. L’indice porta ai dieci atti, all’[atlante originale](atlante.html#esplora) e alle slide. Ogni approfondimento conduce ai capitoli pertinenti. **Lettura** espande esempi, spiegazioni e riferimenti. Senza JavaScript apri manualmente «Approfondisci».
 
@@ -27,7 +29,7 @@ In Settings → Pages → Source scegli GitHub Actions. Usa un branch di revisio
 Le indicazioni successive su tema, slide e glossario riguardano l’atlante e i capitoli. I collegamenti pubblici puntano alla versione online del progetto e non attestano la pubblicazione di questo aggiornamento.
 
 
-**[Apri il sito](https://varisco07.github.io/LLM-Ed_Civica/) · [Scarica le slide](https://varisco07.github.io/LLM-Ed_Civica/assets/presentazione.pdf)**
+**[Apri il sito](https://varisco07.github.io/LLM-Experience/) · [Scarica le slide](https://varisco07.github.io/LLM-Experience/assets/presentazione.pdf)**
 
 Come fa una rete neurale a imparare dai dati? Perché una risposta convincente può essere falsa? Chi risponde delle decisioni prese con l’IA? Il progetto della classe **5Bi** collega il funzionamento dei modelli linguistici alle conseguenze del loro uso a scuola, sul lavoro e nella società.
 
