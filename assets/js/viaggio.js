@@ -147,9 +147,6 @@ function cambiaModalita(successivo) {
   } catch {}
 }
 pulsantePresentazione.onclick = () => cambiaModalita(modalita === 'show' ? 'explore' : 'show');
-$('#explore').onclick = () => {
-  if (modalita === 'show') cambiaModalita('explore');
-};
 
 function aggiornaSchermoIntero() {
   if (!elementoIntero() && modalita === 'show') cambiaModalita('explore');

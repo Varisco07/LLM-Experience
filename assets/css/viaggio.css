@@ -193,8 +193,6 @@ main :is(button,input,summary,a){scroll-margin-block:calc(var(--bar) + 15px)}
  header #menu{font-size:0;padding:0;border:0}#menu svg{width:21px;height:21px}
  header{gap:5vw}
  nav{position:static;transform:none}nav button{gap:6px}nav button svg{display:none}
- #explore{display:none}
- .reading #explore,.present #explore{display:block}
  .reading #read,.present #read{display:none}
  nav{gap:4vw}
  .controls{gap:5px}#status{font-size:10px}
@@ -535,8 +533,6 @@ body:not(.home) .gesture,body:not(.live) .gesture{display:none}
 @media(max-width:700px){
  header nav{gap:12px}
  header{gap:12px}
- header #read,header #explore{font-size:0;gap:0}
- header #read svg,header #explore svg{display:block;width:19px;height:19px}
  #show span{font-size:12px}
  header .brand{font-size:0}
  header .brand img{width:28px}
@@ -574,7 +570,6 @@ body:not(.live) .brief{display:block}
 
 body.present header #show span{font-size:var(--ui)}
 body.present header #show svg{display:none}
-body.present header #explore{display:none}
 @media(pointer:coarse){
  #show{min-height:44px}
  #grip{touch-action:pan-y}
