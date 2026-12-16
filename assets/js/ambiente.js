@@ -26,6 +26,7 @@ function creaAmbiente(sezioni) {
   ];
   const apertura = document.querySelector('.opening');
   let grigliaVisibile = false;
+  let ultimaPosizione = -1;
   function disegnaGriglia(avanzamento, intensita, x) {
     if (!contesto) return;
     if (intensita < 0.01) {
@@ -85,7 +86,9 @@ function creaAmbiente(sezioni) {
       pennello.strokeStyle = 'rgba(210,234,255,' + intensita * (0.12 + 0.22 * (1 - z)) + ')';
       pennello.stroke();
       pennello.fillStyle = 'rgba(249,231,201,' + intensita * 0.9 + ')';
-      for (const [a, b] of riga) pennello.fillRect(a, b, 1.65, 1.65);
+      pennello.beginPath();
+      for (const [a, b] of riga) pennello.rect(a, b, 1.65, 1.65);
+      pennello.fill();
       precedente = riga;
     }
   }
@@ -99,6 +102,9 @@ function creaAmbiente(sezioni) {
         1 +
         (successivo < sezioni.length ? Math.max(0, 1 - limiti[successivo].top / altezzaSchermo) : 0);
     const posizione = fermo ? attoAttuale : posizioneScorrimento;
+    // Il modello si anima anche quando lo sfondo della copertina resta fermo.
+    if (!fermo && posizione === 1 && ultimaPosizione === 1) return;
+    ultimaPosizione = fermo ? -1 : posizione;
     const indice = Math.max(2, Math.ceil(posizione));
     const frazioneAtto = posizione - Math.floor(posizione);
     const transizione = fermo ? 0 : Math.pow(Math.sin(Math.PI * frazioneAtto), 3);

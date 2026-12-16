@@ -597,3 +597,8 @@ article h3 ~ p{font-size:clamp(16px,1.17vw,24px);max-width:54ch;margin:.7em 0}
  .chapters .percorso{margin:.52em 0 .16em}
  .chapters .percorso small{margin-bottom:.1em}
 }
+
+.live .opening{background:#101218}
+.live .lake,.live .mist,#world img:not([hidden]){will-change:transform,opacity}
+.live figure{transform-origin:0 0}
+#signal{will-change:opacity}

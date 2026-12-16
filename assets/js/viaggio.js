@@ -263,15 +263,16 @@ function richiediFotogramma() {
   if (!fotogramma && !document.hidden) fotogramma = requestAnimationFrame(aggiornaScena);
 }
 
-function apertura(limiti, fermo, tempo) {
+function apertura(limiti, fermo, tempo, riferimento) {
   const primoAtto = limiti[1];
   const altezza = innerHeight,
     larghezza = innerWidth;
   const copertina = limiti[0],
     inPresentazione = modalita === 'show';
   const interno = inPresentazione ? attoAttuale < 2 : primoAtto.bottom > 0;
-  const riferimento = interno && modello ? spazioModello.getBoundingClientRect() : null;
-  figura.hidden = !modello || !interno;
+
+  const nascosta = !modello || !interno;
+  if (figura.hidden !== nascosta) figura.hidden = nascosta;
   if (!interno) return;
   const schermoPiccolo = larghezza <= 900 && !(larghezza > altezza && altezza <= 540);
   const scorrimento =
@@ -297,7 +298,7 @@ function apertura(limiti, fermo, tempo) {
   introduzione.style.transform = fermo ? '' : 'translateY(' + -scorrimento * altezza * 0.22 + 'px)';
   lago.style.transform = 'scale(' + (1 + messaAFuoco * 0.85 + scorrimento * 0.36) + ')';
   foschia.style.opacity = messaAFuoco;
-  if (!modello) return;
+  if (!modello || !riferimento) return;
   const latoCopertina =
     (schermoPiccolo
       ? Math.min(larghezza * 1.06, altezza * (altezza < 720 ? 0.39 : 0.46))
@@ -329,7 +330,8 @@ function apertura(limiti, fermo, tempo) {
       : attenua(limita((scorrimento - (schermoPiccolo ? 0.62 : 0.84)) / (schermoPiccolo ? 0.23 : 0.16)));
   const spostamento = riferimento.top + riferimento.height / 2;
   const cy = fermo && !attoAttuale ? y0 + copertina.top : miscela(y, spostamento, ancoraggio);
-  figura.style.width = figura.style.height = dimensione + 'px';
+  const latoTela = Math.round(Math.min(larghezza, altezza));
+  figura.style.width = figura.style.height = latoTela + 'px';
   const larghezzaFase = compatto ? Math.min(riferimento.width * 0.43, 180) : riferimento.width * 0.31;
   const inizioEtichetta = Math.min(
     riferimento.width - larghezzaFase,
@@ -340,14 +342,14 @@ function apertura(limiti, fermo, tempo) {
   spazioModello.style.setProperty('--step', latoModello * 0.119 + 'px');
   const guida = latoModello ? ((riferimento.left + inizioEtichetta - centroX) / latoModello) * 1000 : 0;
   figura.style.transform =
-    'translate3d(' + (x - dimensione / 2) + 'px,' + (cy - dimensione / 2) + 'px,0)';
+    `translate3d(${x - dimensione / 2}px,${cy - dimensione / 2}px,0) scale(${dimensione / latoTela})`;
   figura.style.opacity = 1 - attenua(limita((uscitaModello - 0.18) * 3.2));
   figura.classList.toggle('pick', avanzamento > 0.96 && uscitaModello < 0.12);
   const pixel = Math.min(
     920,
     Math.round((schermoPiccolo ? larghezza : Math.min(larghezza * 0.5, altezza * 0.88)) * 1.4)
   );
-  if (!dimensione) return;
+  if (!dimensione || uscitaModello >= 0.18 + 1 / 3) return;
   const rapporto = pixel / dimensione;
   modello.disegnaModello({
     dimensione,
@@ -381,6 +383,7 @@ function aggiornaScena(ora = performance.now()) {
   fotogramma = 0;
   const altezza = innerHeight;
   const limiti = scene.map((scena) => scena.getBoundingClientRect());
+  const riferimento = limiti[1].bottom > 0 || attoAttuale < 2 ? spazioModello.getBoundingClientRect() : null;
   const fermo = corpo.classList.contains('still');
   if (modalita !== 'show') {
     const i = limiti.findIndex(
@@ -391,7 +394,7 @@ function aggiornaScena(ora = performance.now()) {
   disegnaAmbiente(limiti, attoAttuale, fermo || modalita === 'show', modalita === 'show', puntatore);
   if (!fermo) tempoTrascorso += Math.min(50, ora - ultimoTempo) * 0.00072;
   ultimoTempo = ora;
-  apertura(limiti, fermo, tempoTrascorso);
+  apertura(limiti, fermo, tempoTrascorso, riferimento);
   if (
     !fermo &&
     !figura.hidden &&
